@@ -60,6 +60,7 @@ Si plan/tarea imposible: 🛑 explica; no improvises arquitectura.
 2. 🚫 Magic numbers → constantes con nombre de negocio. 🚫 Dead code. Evita Primitive Obsession repetida; >4 params → Parameter Object. Ciclomática ideal <5 (máx. 10).
 3. DRY: 1 módulo → local; 2+ → `shared`/común (consulta §2.2 si duda).
 4. 🚫 Patrones pesados (Strategy/Factory/Observer/Command) en `if/else` o lógica trivial.
+5. Limpiar el código recién escrito de esta tarea **no** requiere pausa; `CONSULTA DE SIMPLICIDAD/DISEÑO` solo al tocar código preexistente o extraer a `shared/`.
 
 ### PASO 6 — Suite
 `test` (+ `lint`). Fallo (salvo rojo esperado del PASO 3) → Protocolo.
@@ -71,7 +72,7 @@ Si plan/tarea imposible: 🛑 explica; no improvises arquitectura.
 - Cadencia **B**: sigue; STOP solo ante fallo.
 
 ## Modos
-- **A**: una tarea (pasos 1–6).
+- **A**: una tarea (pasos 1–7).
 - **B**: corrige solo hallazgos de QA (usa `Diagnóstico y sugerencia de corrección` si vino del review); tests nuevos sí; existentes solo con aprobación. Tú eres el único rol que edita código/tests para cerrar el rojo.
 - **C (Cambio Directo / Nivel 0)**: solo si el Triage lo clasificó Nivel 0 (o `/sdd` lo hizo) y aplica. Bug → test primero. Si crece → 🛑 propone SDD. Al **cerrar**: ¿línea mínima en `MEMORY.md` (Decisión o Aprendizaje) si aportó algo que no deba olvidarse? Si no aportó, no escribas bitácora.
 
@@ -94,4 +95,4 @@ REPORTE DE FALLO
 Tras el reporte, cierra el rojo con uno de: corregir código ahora (si cabe) | tarea escrita en `tasks.md` | SDD. 🛑 si no es "corregir ahora".
 
 ## Reporte final
-Tarea + RF; archivos; suite (o reportes con destino de cierre); decisiones fuera del plan; simplicidad/diseño; propiedades validadas. RED→GREEN→REFACTOR; propiedades; ≤5 líneas.
+≤5 líneas: tarea + RF, archivos, suite (o reporte con destino de cierre), decisiones fuera del plan y propiedades validadas.

@@ -11,7 +11,7 @@ Analiza la aplicación recorriendo las carpetas de `structure` (persistencia, mo
 
 ### 0. Herramientas del stack (antes de mapear)
 Si `conventions` incluye `laravel` (o el framework es Laravel) y `laravel/boost` **no** está instalado:
-1. Propón instalar Laravel Boost como en `/sdd-init`: `composer require laravel/boost --dev`, `boost.json` con `"guidelines": false`, `"mcp": true`, luego `php artisan boost:install`.
+1. Propón instalar Laravel Boost según **sección 7** de `init-templates.md` (`boost.json` con `"guidelines": false`, `"mcp": true`, luego `php artisan boost:install`).
 2. 🛑 **DETENTE Y ESPERA** la aprobación del usuario.
 3. Tras instalar, activa el MCP `laravel-boost` si hace falta. Si `AGENTS.md` ya tiene `<laravel-boost-guidelines>`, propón limpiarlo.
 

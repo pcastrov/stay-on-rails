@@ -131,3 +131,35 @@ Máximo ~18 líneas. Siete principios innegociables:
 ## Próximo (opcional, 1 línea)
 - [si hay código sin specs → `/retrofit`]
 ```
+
+---
+
+## 7. Laravel Boost (`/sdd-init` PASO 5 y `/retrofit`)
+
+Si `conventions` incluye `laravel` (o existe `laravel/framework` en `composer.json`):
+
+1. Comprueba si `laravel/boost` ya está en `composer.json` / `composer show laravel/boost`.
+2. En el borrador del DETENTE, propone **instalar Laravel Boost** como acción por defecto (el usuario puede rechazarlo). Explica qué aporta:
+   - MCP `laravel-boost` (inspección de la app, esquema y consultas de BD, logs, URLs).
+   - Herramienta **Search Docs**: documentación oficial indexada de los paquetes instalados (Laravel, Filament, Livewire, etc.).
+   - Guidelines en `AGENTS.md` (bloque `<laravel-boost-guidelines>`) y skills en `skills/`.
+3. Tras la aprobación, en este orden:
+   1. Si no está instalado: `composer require laravel/boost --dev`.
+   2. Si no existe `boost.json` en la raíz, créalo con al menos:
+
+      ```json
+      {
+        "agents": ["cursor"],
+        "guidelines": false,
+        "mcp": true,
+        "packages": [],
+        "skills": []
+      }
+      ```
+
+      Así el instalador registra el MCP **sin** inyectar el bloque gigante `<laravel-boost-guidelines>` en `AGENTS.md` (ahorro de miles de tokens por turno). Las guías de código son `stack-conventions` (`laravel` / `filament`). Si el usuario insiste en guidelines de Boost, puede poner `"guidelines": true` a sabiendas del coste.
+   3. Ejecuta `php artisan boost:install`. Preferible **interactivo** (sin `--no-interaction`) para que el usuario confirme agentes y paquetes. Si el entorno no permite prompts, usa `php artisan boost:install --no-interaction` **solo** después de haber escrito el `boost.json` anterior.
+   4. Si el proyecto usa Laravel Sail, verifica que el archivo MCP del host (`mcp.json`) use `./vendor/bin/sail` como `command` y `["artisan", "boost:mcp"]` como `args`; si no, ajústalo.
+   5. Avisa al usuario que active el servidor MCP `laravel-boost` en los settings MCP de su host (en Cursor: Command Palette → `/open MCP Settings`).
+4. **Coexistencia con SDD**: Con `"guidelines": false`, Boost **no** debe llenar `AGENTS.md` de reglas genéricas. Si aparece `<laravel-boost-guidelines>`, propón **eliminarlo** (deja 3–5 líneas: “usar MCP Search Docs / Database Schema bajo demanda”). Conserva `## Perfil técnico` y dominio SDD. Orden: primero `AGENTS.md` SDD; luego `boost:install`.
+5. En **Comandos** o **Stack** de `AGENTS.md`, anota: `boost:install` / MCP Search Docs (bajo demanda). **Higiene MCP**: no registres Playwright/Chrome DevTools como siempre-on; usa `/mcp-mode` y `/ui-check`. `security_audit_skill` si aplica.

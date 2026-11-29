@@ -27,7 +27,7 @@ Copia `sdd-lite/.agents/` → `.cursor/` (Cursor) o `.agents/` (otros). No combi
 
 | | Tok. est. |
 |--|-----------|
-| Kit `.agents/` en disco | ~7.97K |
+| Kit `.agents/` en disco | ~8.55K |
 | Base fija / turno | ~1.5–1.6K |
 | Turno + subagente + `spec.md` | ~2–3.5K |
 | Feature Nivel 1 acumulada | ~30–65K |

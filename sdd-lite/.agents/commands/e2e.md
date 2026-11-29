@@ -1,6 +1,6 @@
 # /e2e (Lite) — 1 Happy Path crítico
 
-On-demand. Args: _(vacío)=desktop headed_ | `mobile` | `tablet` | `all` | `headless` (combinables).
+On-demand; deja tests en el repo (chequeo puntual → `/ui-check`). Args: _(vacío)=desktop headed_ | `mobile` | `tablet` | `all` | `headless` (combinables).
 
 ## PASO 0
 `[ANCLAJE]` si falta.

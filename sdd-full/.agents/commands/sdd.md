@@ -20,7 +20,7 @@ Abre con tu herramienta de lectura:
 1. Emite `[ANCLAJE]` (Turno 0) **antes** del triage y de proponer diseño/código.
 2. Lee `## Perfil técnico` y dominio de `AGENTS.md` (pasada corta). Si falta Perfil → `/sdd-init`.
 3. Specs **solo por título**: mira `specs/README.md` o nombres de carpetas `specs/NNN-id/`; elige 0–2 candidatos cuyo título/id encaje. 🚫 No abras todos los módulos. Dentro del candidato: sección 0 → `tasks.md` → `history/index.md` → un dominio si el índice lo pide.
-4. **Pre-flight `spec.md`**: si el módulo destino tiene `[x]` o HU previa sin archivar → 🛑 **DETENTE**. 🚫 Reemplazar Qué/Cómo/tareas. Exige `/sdd-archive` antes de nueva HU limpia.
+4. **Pre-flight**: si `tasks.md` o `spec.md` del módulo destino tienen `[x]` o HU previa sin archivar → 🛑 **DETENTE**. 🚫 Reemplazar spec/plan/tasks. Exige `/sdd-archive` antes de nueva HU limpia.
 
 ## Evaluación de Alcance
 Tras el anclaje, antes de la Fase 1. Ante duda → Nivel 1.
@@ -43,6 +43,8 @@ Muestra `[TRIAGE SDD]`. Nivel 0 → implementer MODO C. Nivel 1 → fases abajo 
 | 7 TDD | implementer | una tarea (A) o el lote (B); `- [x]` en `tasks.md` | 🛑 tras cada tarea si A; o al fallo / fin de lote si B |
 | 8 QA final | QA MODO 2 | auditoría a ciegas | — |
 | 9 Cierre | planner MODO 6 | `history/index.md` + `history/<dominio>.md` | 🛑 |
+
+**Opcional tras Fase 8** (sugerir, no ejecutar sin OK): `/e2e` si la HU cierra un journey transversal; `/refactor` si QA marcó deuda mayor.
 
 **Prohibido** saltarse las paradas 1 / 3 / 4 / 6 o inventar `tareas_completadas.md`.
 

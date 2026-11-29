@@ -75,11 +75,8 @@ Criterios de **Nivel 0** vs **Nivel 1**: ver `/sdd` (Evaluación de Alcance). De
 Principios inmutables para todos los agentes, subagentes, comandos y skills. Agnóstica de lenguaje y framework.
 
 ## 2. Invocación Obligatoria del Flujo SDD
-Ante cambio, bugfix, funcionalidad o refactor (**aunque el usuario no escriba `/sdd`**):
-- 🚫 **PROHIBIDO** modificar código sin pasar por ANCLAJE + evaluación SDD (sección 0).
-- ⚙️ Aplica el mismo flujo que `/sdd`: `[ANCLAJE]` (MEMORY → AGENTS → candidato por **título**) → Triage → spec / plan / tasks (con paradas) o cambio directo Nivel 0 (MODO C) tras confirmación.
-- 🛑 Presenta Anclaje y Triage; en Nivel 1 no toques código hasta tener spec (y luego plan/tasks) aprobados.
-- 🚫 **PROHIBIDO** barrer todos los `spec.md` ni todos los `history/<dominio>.md`.
+Todo cambio, bugfix, feature o refactor (con o sin `/sdd`) pasa por §0 (ANCLAJE → TRIAGE) antes de tocar código.
+Nivel 1: sin código hasta spec/plan/tasks aprobados (`/sdd`); Nivel 0: MODO C tras confirmación.
 
 ### 2.1 Integridad de los Tests (obligatorio)
 - Un test/verificación que falla se **reporta**, no se acomoda. 🚫 **PROHIBIDO ignorar el rojo**.
@@ -153,12 +150,12 @@ specs/001-api-tasks/          # ejemplo REAL (nunca uses "NNN" literal)
 - `/sdd-init` **no** crea módulos bajo `specs/`; como mucho puede dejar `specs/` vacío. El primer módulo lo crean `/sdd`, `/architect` o `/retrofit` con nombre real.
 
 ### Spec activo inmutable
-- Un `spec.md` con ítems `[x]` (o HU previa sin archivar) es **INMUTABLE**. Nueva HU en el mismo módulo → `/sdd-archive` primero + `history/`. 🚫 Sobrescribir Qué/Cómo/tareas en caliente.
+- Si `tasks.md` o `spec.md` tienen `[x]` (o HU previa sin archivar), el módulo es **INMUTABLE**. Nueva HU → `/sdd-archive` primero + `history/`. 🚫 Sobrescribir spec/plan/tasks en caliente.
 
 Diagramas vigentes se actualizan in-place. **Lectura corta (tokens)**: elige el módulo por **título/id de carpeta** (no abras todos); dentro: sección 0 + RF/RNF vigentes → `tasks.md` → `history/index.md` y **solo** el dominio que el índice indique. Cierre: mover al `history/<dominio>.md` correspondiente; **nunca borrar ni resumir** decisiones arquitectónicas (se segmentan por dominio, no se compactan). Si el aprendizaje no cabe solo en history, deja un **puntero** en `MEMORY.md`. IDs `HU`/`RF`/`RN`/`P`/`T`/`S` estables.
 
-## 7. Flujo SDD (Fases 1-8)
-1 Spec → 2 QA spec → 3 Plan/tareas → 4 QA arquitectura → 5 QA tareas → 6 TDD → 7 QA final → 8 Cierre `history/`. Detalle y orquestación: `/sdd`.
+## 7. Flujo SDD (Fases 1-9)
+1 Spec → 2 QA spec → 3 Plan → 4 Tareas → 5 QA plan/tareas → 6 Cadencia → 7 TDD → 8 QA final → 9 Cierre `history/`. Detalle y orquestación: `/sdd`.
 
 ## 8. Comandos
 `/validation-trace`, `/validation-properties`, `/sdd-archive`, `/sdd-update`, `/ui-check`, `/mcp-mode`, `/e2e`, `/refactor` (on-demand; detalle solo al invocar).

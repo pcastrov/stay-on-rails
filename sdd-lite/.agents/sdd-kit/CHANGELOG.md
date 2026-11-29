@@ -11,6 +11,8 @@
 
 ### Cambiado
 - Subagentes `4-e2e` / `5-refactor` en paquete y proyección nativa. Comandos host = todos los `commands/*.md`.
+- **Instaladores**: Copilot genera skills + prompts por comando; Pi inyecta el markdown con `readFile` (evita que modelos 8B–14B inventen el contenido).
+- `4-e2e` usa el runner E2E existente (Pest Browser/Dusk/Cypress) si lo hay; `/ui-check` vs `/e2e` delimitados; `/sdd` sugiere `/e2e`/`/refactor` tras review.
 
 ### Migración
 `/sdd-update` o reinstalar. Confirma `sdd-e2e` / `sdd-refactor` y slash `/e2e` `/refactor`.

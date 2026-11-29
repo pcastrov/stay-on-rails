@@ -1,6 +1,6 @@
 # /e2e — Critical User Journeys (Playwright)
 
-On-demand. 🚫 No mezclar con TDD unitario del `/implement`.
+On-demand. 🚫 No mezclar con TDD unitario del `/implement`. Escribe tests que quedan en el repo (chequeo visual puntual sin tests → `/ui-check`).
 
 ## Args (opcionales, combinables)
 | Token | Efecto |

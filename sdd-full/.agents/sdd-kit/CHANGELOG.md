@@ -16,9 +16,16 @@ Formato: la primera entrada es la versión vigente del paquete (la que lee `/sdd
 ### Cambiado
 - Proyección nativa: `1-planner`…`5-refactor` → `sdd-planner`…`sdd-refactor`. Comandos OpenCode/Pi/Copilot = **todos** los `commands/*.md` (incluye `e2e`/`refactor`).
 - Listado "Archivos del paquete" + READMEs + instaladores alineados.
+- **Instaladores**: Copilot (opción 2) genera `.github/skills/<cmd>/SKILL.md` (`disable-model-invocation: true`) + `.github/prompts/<cmd>.prompt.md` por cada comando; Pi (opción 4) **inyecta** el markdown del comando con `readFile` (antes solo pedía leerlo y los modelos locales inventaban contenido).
+- `4-e2e`: `trace`/`screenshot`/`ignoreHTTPSErrors` dentro de `use:`; `webServer` solo si `run` es comando de arranque; si el proyecto ya tiene runner E2E (Pest Browser, Dusk, Cypress…) se usa ese en vez de instalar Playwright.
+- `/ui-check` (veredicto puntual, sin tests) vs `/e2e` (tests persistentes) delimitados; `/sdd` sugiere `/e2e`/`/refactor` opcionales tras la Fase 8.
+- QA MODO 2: recupera cobertura RF/CA/propiedades + trazabilidad HU↔RF↔Tests.
+- `/sdd-archive`: también quita de `spec.md` las HU/CA/RF cerradas (alineado con planner MODO 6).
+- Laravel Boost movido de `/sdd-init` a `init-templates.md` §7 (también lo usa `/retrofit`); `/sdd-init` ~−500 tok.
+- Docs: flujo `/sdd` corregido a **9 fases** (diagrama y tablas decían 8).
 
 ### Migración
-1. `/sdd-update` (o reinstalar opciones 1/3/5).
+1. `/sdd-update` (o reinstalar). Copilot/Pi: reinstalar regenera skills/prompts y la extensión.
 2. Verifica `.cursor/agents/` (o Claude/OpenCode) con `sdd-e2e` y `sdd-refactor`.
 3. Confirma slash `/e2e` y `/refactor` en el host.
 

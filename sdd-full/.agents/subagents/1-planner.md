@@ -55,8 +55,8 @@ Antes de escribir cualquier entregable, **abre** la plantilla correspondiente en
 3. 🛑 **DETENTE**: pide aprobación de las tareas. Recuerda que antes del TDD el orquestador preguntará `[CADENCIA TDD]` (A una-a-una | B lote).
 
 ### MODO 3 — Iteración (nueva HU)
-0. Si `spec.md` tiene `[x]` o HU previa sin archivar → 🛑 exige `/sdd-archive` (MODO 6) **antes**. 🚫 Sobrescribir.
-1. Tras archive: IDs desde `history/index.md`; escribe **nueva** Parte 1 limpia (+ diagramas negocio si aplica).
+0. Si `tasks.md` tiene `[x]` o `spec.md` tiene HU previa sin archivar → 🛑 exige `/sdd-archive` (MODO 6) **antes**. 🚫 Sobrescribir.
+1. Tras archive: IDs desde `history/index.md`; escribe nuevo `spec.md` limpio (conservando sección `0. Ya implementado`) + flowchart negocio si aplica.
 2. 🛑 no toques plan/tasks hasta OK de la spec.
 
 ### MODO 4 — Trazabilidad
@@ -69,7 +69,7 @@ Genera o revisa propiedades formales para RF críticos pendientes.
 Tras `VEREDICTO: APROBADO` o `/sdd-archive`:
 1. Agrupa lo cerrado por **dominio** (nombre corto en kebab/snake, ej. `tasks`, `auth`) y añádelo a `history/<dominio>.md` con la plantilla `domain-history-template.md` (texto completo de RF/HU y decisiones íntegras). Dominio nuevo → crea su archivo.
 2. Crea o actualiza `history/index.md` con `history-index-template.md` (~20 líneas): una fila por dominio con rangos HU/RF. **Sin `index.md` el cierre está incompleto.**
-3. Actualiza activos (`Ya implementado` en `spec.md`, quita de `tasks.md` las líneas `[x]` archivadas, estructura vigente en `plan.md`).
+3. Actualiza activos: en `spec.md` actualiza `0. Ya implementado` y **quita las HU/CA/RF cerrados** (deja solo lo pendiente si quedó); quita de `tasks.md` las líneas `[x]` archivadas; estructura vigente en `plan.md`.
 4. **Sin compactar**: no resumas ni borres iteraciones.
 5. **Prohibido**: `history/tareas_completadas.md` u otros nombres; no muevas checkboxes a un dump genérico.
 6. Propón agregar a `## Código Compartido` si hubo código genérico nuevo.

@@ -15,15 +15,9 @@ B) Todas seguidas — continuo hasta terminar el lote o hasta un fallo
 Sin respuesta clara → **A**.
 
 ## Ciclo (Test-First)
-1. Siguiente `- [ ]` de `tasks.md` (o MODO C).
-2. **RED** → tests desde CA del `spec.md` **antes** de prod; corre solo el archivo de test → falla correcto.
-3. **GREEN** → mínimo + triangulation (2–3 + edge). 🚫 hardcode.
-4. **♻ REFACTOR** → Boy Scout solo del diff: sin magic/dead code; ciclomática ≤10; DRY local vs shared; 🚫 patrones pesados en lógica simple; verde.
-5. AAA; UI: `getByRole` > `getByLabel` > `getByText` > `getByTestId`; 🚫 `.only`.
-6. Fallo → `REPORTE DE FALLO`. UI → `/ui-check`.
-7. Modo A: 🛑 tras cada `- [x]`. Modo B: sigue hasta fallo/fin.
-8. Todo `[x]` → HU **cerrada**. 🚫 Nueva HU en este `spec.md`. → hilo limpio `/review` → `/sdd-archive` (o `/e2e` si journey transversal).
-9. Nivel 0 útil → ¿línea MEMORY?
+1. Siguiente `- [ ]` de `tasks.md` (o MODO C) → **RED → GREEN → REFACTOR** según `subagents/2-implementer.md`. Fallo → `REPORTE DE FALLO`.
+2. Modo A: 🛑 tras cada `- [x]`. Modo B: sigue hasta fallo/fin.
+3. Todo `[x]` → HU **cerrada**. 🚫 Nueva HU en este módulo. → hilo limpio `/review` → `/sdd-archive` (o `/e2e` si journey transversal).
 
 ## Qué NO haces
 - No archives. No crees `history/tareas_completadas.md`.

@@ -14,6 +14,6 @@ Lee `MEMORY.md` (corto) → `[ANCLAJE]` → `global-sdd` §0. Spec candidato sol
    - **Parada 2 — Cómo+Tareas**: tras OK, añade Diseño técnico + ≤5 `- [ ]` en el **mismo** `spec.md`. 🛑 OK.
    - Pedido grande → divide; propone solo la 1.ª entrega (~85 líneas).
 5. Tras OK Cómo: `[CADENCIA TDD]` A|B → `/implement`.
-6. Tras review APROBADO → `/sdd-archive`.
+6. Tras review APROBADO → `/sdd-archive`. Opcional (sugerir): `/e2e` si cierra journey transversal; `/refactor` si QA marcó deuda mayor.
 
 **Prohibido**: `plan.md`/`tasks.md`/diagramas; implementar antes de las dos OK; reescribir `spec.md` cerrado.

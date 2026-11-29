@@ -1,6 +1,6 @@
 # SDD Full — stay-on-rails
 
-Edición Full de **stay-on-rails** (framework SDD ligero, declarativo y sin dependencias). Para herramientas agénticas avanzadas (**Cursor, Claude Code, GitHub Copilot, Pi, OpenCode**) y modelos frontier (ventanas grandes). Flujo completo: Triage + 8 fases, subagentes, diagramas, propiedades y QA a ciegas.
+Edición Full de **stay-on-rails** (framework SDD ligero, declarativo y sin dependencias). Para herramientas agénticas avanzadas (**Cursor, Claude Code, GitHub Copilot, Pi, OpenCode**) y modelos frontier (ventanas grandes). Flujo completo: Triage + 9 fases, subagentes, diagramas, propiedades y QA a ciegas.
 
 Versión del paquete: **4.3.0** — ver [`.agents/sdd-kit.md`](.agents/sdd-kit.md) · Guía del flujo: [`.agents/sdd-kit/README.md`](.agents/sdd-kit/README.md) · [CHANGELOG](.agents/sdd-kit/CHANGELOG.md)
 
@@ -56,7 +56,7 @@ tu-proyecto/
 | Comando | Para qué |
 |---------|----------|
 | `/sdd-init` | Detecta el stack y crea/actualiza `AGENTS.md`, `MEMORY.md`, `docs/constitution.md` (+ reglas `stack-*` si hay guías). |
-| `/sdd` | Orquesta el flujo completo (8 fases): Triage → spec → plan+tareas → TDD → QA → archivo en `history/`. No escribe código de app. |
+| `/sdd` | Orquesta el flujo completo (9 fases): Triage → spec → plan → tareas → cadencia → TDD → QA → archivo en `history/`. No escribe código de app. |
 | `/architect` | Subagente planner: spec, plan+`tasks.md`, iteración, trazabilidad, propiedades o cierre (MODO 6). |
 | `/implement` | Subagente implementer: **una** tarea de `tasks.md` con TDD; marca `- [x]`; no archiva. |
 | `/review` | QA a ciegas: `git diff` vs `spec.md` + suite en terminal (Exit Code 0); tabla SÍ/NO. |
@@ -124,9 +124,9 @@ Con script (indica la ruta de **tu proyecto**; sin ella, el script muestra un ej
 
 Sin script: copia el contenido de `.agents/` a `.cursor/` (Cursor) o `.agents/` (otros) y Ejecuta `/sdd-init`.
 
-Menú del instalador: **1** Cursor · **2** Copilot · **3** Claude Code · **4** Pi (`.pi/extensions/sdd-commands.ts`) · **5** OpenCode (`opencode.json` + **`.opencode/commands/*.md`**).
+Menú del instalador: **1** Cursor · **2** Copilot (`.github/skills/` + `.github/prompts/`) · **3** Claude Code · **4** Pi (`.pi/extensions/sdd-commands.ts`) · **5** OpenCode (`opencode.json` + **`.opencode/commands/*.md`**).
 
-**OpenCode vs Pi (slash commands):** Pi → `.pi/extensions/`. OpenCode → `.opencode/commands/` (no lee `.agents/commands/` como menú). El `/init` de OpenCode es el **nativo** del host; el del kit es **`/sdd-init`**.
+**Slash commands por host:** ningún host salvo Cursor lee `.agents/commands/` como menú; el instalador genera un adaptador por cada `commands/*.md`. Copilot → skills (`disable-model-invocation: true`) y prompts. Pi → extensión que **inyecta** el markdown del comando en el mensaje. OpenCode → `.opencode/commands/`. El `/init` de OpenCode es el **nativo** del host; el del kit es **`/sdd-init`**.
 
 **GATE:** Cursor / OpenCode (`instructions`) / Claude·Copilot (puente): **puntero compacto** en `AGENTS.md` a `rules/global-sdd` §0. Pi / chat libre: GATE **completo** con `[ANCLAJE]`. Plantillas: `skills/sdd-docs-generator/references/init-templates.md`.
 
@@ -142,7 +142,7 @@ Menú del instalador: **1** Cursor · **2** Copilot · **3** Claude Code · **4*
 
 | | Estimación |
 |--|------------|
-| Kit en disco (`.agents/` / `.cursor/`) | ~**45.6K** tok. estáticos (no se cargan todos a la vez) |
+| Kit en disco (`.agents/` / `.cursor/`) | ~**53.3K** tok. estáticos (no se cargan todos a la vez) |
 | Base fija / turno | ~**5.3–6.7K** (`global-sdd` + `AGENTS` + `MEMORY` + stack) |
 | Feature Nivel 1 (8–14 turnos) | ~**120–260K** acumulados · **~90–130K** con aislamiento / chat limpio en TDD y QA |
 | Nivel 0 (2–4 turnos) | ~**18–35K** |

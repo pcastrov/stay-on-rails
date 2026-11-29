@@ -148,12 +148,13 @@ Para que los agentes no relean todo lo ya hecho en cada interacción:
 
 ---
 
-## Flujo `/sdd` (8 fases)
+## Flujo `/sdd` (9 fases)
 
 ```mermaid
 flowchart LR
-  F1["1 Spec"] --> F2["2 QA spec"] --> F3["3 Plan y tareas"] --> F4["4 QA arquitectura"] --> F5["5 QA tareas"] --> F6["6 TDD"] --> F7["7 QA final"] --> F8["8 Cierre: history/"]
-  F7 -->|"CAMBIOS NECESARIOS (max 2)"| F6
+  F1["1 Spec"] --> F2["2 QA spec"] --> F3["3 Plan"] --> F4["4 Tareas"] --> F5["5 QA plan/tareas"] --> F6["6 Cadencia TDD"] --> F7["7 TDD"] --> F8["8 QA final"] --> F9["9 Cierre: history/"]
+  F8 -->|"CAMBIOS NECESARIOS (max 2)"| F7
+  F8 -.->|"opcional"| X["/e2e · /refactor"]
 ```
 
 Cada fase se detiene a pedir aprobación del usuario antes de avanzar.
@@ -166,13 +167,13 @@ Cada fase se detiene a pedir aprobación del usuario antes de avanzar.
 
 | Capa | Tok. est. en disco | Carga |
 |------|-------------------|--------|
-| `global-sdd` | ~3 316 | Siempre |
-| Comandos (13) | ~11 956 | 1 comando |
-| Subagentes (3) | ~3 097 | 1 rol / fase |
-| `stack-conventions` | ~9 560 | 1–2 guías |
-| `sdd-docs-generator` | ~5 693 | 1 plantilla |
-| `sdd-kit/` metadatos | ~11 994 | Solo `/sdd-update` |
-| **Total `.agents/`** | **~45.6K** | Lazy por capa |
+| `global-sdd` | ~3 341 | Siempre |
+| Comandos (15) | ~12 437 | 1 comando |
+| Subagentes (5) | ~6 209 | 1 rol / fase (`/e2e` y `/refactor` solo al invocar) |
+| `stack-conventions` | ~9 550 | 1–2 guías |
+| `sdd-docs-generator` | ~8 048 | 1 plantilla |
+| `sdd-kit/` metadatos | ~13 678 | Solo `/sdd-update` |
+| **Total `.agents/`** | **~53.3K** | Lazy por capa |
 
 - **Base fija / turno:** ~5.3–6.7K (`global-sdd` + `AGENTS` ~600–1K + `MEMORY` ~250–500 + stack ~1.1–1.9K).
 - **Flujos acumulados:** consulta 8–14K · Nivel 0 18–35K · `/sdd-init` 35–55K · feature Nivel 1 120–260K (**90–130K** con sesión limpia / aislamiento en implement+review).
@@ -214,7 +215,7 @@ Proyección: `.cursor/agents/`, `.claude/agents/`, `.opencode/agents/` (`mode: s
 | Comando | Propósito |
 |---------|-----------|
 | `/sdd-init` | Detecta stack o entrevista; genera Trinidad y Perfil técnico |
-| `/sdd` | Flujo completo (8 fases) |
+| `/sdd` | Flujo completo (9 fases) |
 | `/retrofit` | Ingeniería inversa de código existente a `specs/` |
 | `/architect` | Subagente planner (modos 1-6) |
 | `/implement` | Subagente implementer (TDD) |

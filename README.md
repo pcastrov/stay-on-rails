@@ -58,7 +58,7 @@ En PowerShell también vale el primer argumento sin nombre: `.\setup_sdd_full.ps
 El script hace tres cosas (en este orden):
 
 1. Pregunta tu agente: **1 Cursor · 2 Copilot · 3 Claude · 4 Pi · 5 OpenCode** (Full y Lite).
-2. Instala en `.cursor/` (Cursor) o `.agents/` (resto). Puentes si hace falta: `.github/copilot-instructions.md` (Copilot / VS Code), `CLAUDE.md` (Claude). Cursor → reglas `.mdc`. Pi → `.pi/extensions/sdd-commands.ts`. OpenCode → `opencode.json` + `.opencode/commands/<cmd>.md`. Tras `/sdd-init`, el **GATE** queda al inicio de `AGENTS.md`.
+2. Instala en `.cursor/` (Cursor) o `.agents/` (resto). Puentes si hace falta: `.github/copilot-instructions.md` (Copilot / VS Code), `CLAUDE.md` (Claude). Cursor → reglas `.mdc`. Copilot → `.github/skills/` + `.github/prompts/` (un slash por comando). Pi → `.pi/extensions/sdd-commands.ts` (inyecta el comando). OpenCode → `opencode.json` + `.opencode/commands/<cmd>.md`. Tras `/sdd-init`, el **GATE** queda al inicio de `AGENTS.md`.
 3. (Opcional) Te deja **solo la guía de tu framework** (Laravel/Filament/NativePHP, Django, FastAPI, Flutter) y borra el resto para ahorrar tokens. Si saltas el paso o no hay guía, el agente usa buenas prácticas estándar del lenguaje, sin error.
 4. **En el chat de tu agente** Ejecuta `/sdd-init` (genera `AGENTS.md`, `docs/constitution.md`, `MEMORY.md`). Luego:
    - Full: `/sdd` para planear y construir; código existente → `/retrofit`.
@@ -125,22 +125,22 @@ stay-on-rails/
 
 | Capa                                  | Archivos (Full / Lite) | Full (tok. est.) | Lite (tok. est.) | Carga                           |
 | ------------------------------------- | ---------------------- | ---------------- | ---------------- | ------------------------------- |
-| Reglas `rules/global-sdd.md`          | 1 / 1                  | ~3 316           | ~862             | Siempre (`alwaysApply`)         |
-| Comandos `commands/*.md`              | 13 / 10                | ~11 956          | ~2 945           | Bajo demanda (1 comando)        |
-| Subagentes `subagents/*.md`           | 3 / 3                  | ~3 097           | ~935             | Por fase (1 rol)                |
-| Skill `stack-conventions`             | 7 / 7                  | ~9 560           | ~694             | Selectivo (1–2 guías)           |
-| Skill `sdd-docs-generator`            | 8 / 4                  | ~5 693           | ~1 083           | Por documento (1 plantilla)     |
+| Reglas `rules/global-sdd.md`          | 1 / 1                  | ~3 341           | ~817             | Siempre (`alwaysApply`)         |
+| Comandos `commands/*.md`              | 15 / 12                | ~12 437          | ~2 469           | Bajo demanda (1 comando)        |
+| Subagentes `subagents/*.md`           | 5 / 5                  | ~6 209           | ~1 445           | Por fase (1 rol; e2e/refactor on-demand) |
+| Skill `stack-conventions`             | 7 / 7                  | ~9 550           | ~706             | Selectivo (1–2 guías)           |
+| Skill `sdd-docs-generator`            | 9 / 4                  | ~8 048           | ~895             | Por documento (1 plantilla)     |
 | Skill `on-demand-tools`               | 0 / 1                  | —                | ~325             | Bajo demanda (UI/BD/consola)    |
-| Metadatos `sdd-kit/`                  | 3 / 3                  | ~11 994          | ~1 130           | ~0 en operación (`/sdd-update`) |
-| **Total `.agents/` / `.cursor/`**     | **35 / 29**            | **~45 616**      | **~7 974**       | Sin `setup_`* ni README raíz    |
-| **Carpeta completa** (+ setup/README) | **38 / 32**            | **~51 988**      | **~14 007**      | Peso en el repo                 |
+| Metadatos `sdd-kit/`                  | 3 / 3                  | ~13 678          | ~1 886           | ~0 en operación (`/sdd-update`) |
+| **Total `.agents/` / `.cursor/`**     | **40 / 33**            | **~53 262**      | **~8 548**       | Sin `setup_`* ni README raíz    |
+| **Carpeta completa** (+ setup/README) | **43 / 36**            | **~60 629**      | **~14 637**      | Peso en el repo                 |
 
 ### 2. Consumo base fijo por turno (antes de leer código de tu app)
 
 | Edición | Base fija aprox. | Desglose |
 |---------|------------------|----------|
-| **Full** | **~5.3–6.7K** | `global-sdd` ~3 316 + `AGENTS` ~600–1 000 + `MEMORY` ~250–500 + `rules/stack-`* ~1 100–1 900 |
-| **Lite** | **~1.5–1.6K** | `global-sdd` ~862 + `AGENTS` ~400 + `MEMORY` ~200 + convención condensada ~60–150 |
+| **Full** | **~5.3–6.7K** | `global-sdd` ~3 341 + `AGENTS` ~600–1 000 + `MEMORY` ~250–500 + `rules/stack-`* ~1 100–1 900 |
+| **Lite** | **~1.5–1.6K** | `global-sdd` ~817 + `AGENTS` ~400 + `MEMORY` ~200 + convención condensada ~60–150 |
 
 En Lite, el README del kit (~**3.0–3.5K**/turno) suma ya subagente + `spec.md` activo; encaja con base + lectura de fase.
 

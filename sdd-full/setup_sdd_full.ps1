@@ -40,7 +40,7 @@ Write-Host "Configurando stay-on-rails $EditionLabel..." -ForegroundColor Cyan
 Write-Host ''
 Write-Host 'Que entorno principal vas a utilizar?'
 Write-Host '1) Cursor (carpeta .cursor/)'
-Write-Host '2) GitHub Copilot (.github/copilot-instructions.md)'
+Write-Host '2) GitHub Copilot (.github/copilot-instructions.md + .github/skills/ + .github/prompts/)'
 Write-Host '3) Claude Code (CLAUDE.md)'
 Write-Host '4) Pi (.agents/ + extension .pi/extensions/sdd-commands.ts)'
 Write-Host '5) OpenCode (nativo en .agents/)'
@@ -99,9 +99,51 @@ switch ($choice) {
         Project-NativeAgents -Dest (Join-Path $root 'agents')
     }
     '2' {
-        New-Item -ItemType Directory -Force -Path '.github' | Out-Null
-        Set-Content -Path '.github/copilot-instructions.md' -Value ("# Reglas de stay-on-rails SDD-Full`n`n" + $pointer) -Encoding UTF8
+        # Copilot no lee $root/commands/ como slash: skills (harness Copilot) + prompts (harness Local)
+        New-Item -ItemType Directory -Force -Path '.github/prompts' | Out-Null
+        $copilotBody = @(
+            '# Reglas de stay-on-rails SDD-Full',
+            '',
+            $pointer,
+            '',
+            'Slash commands SDD: escribe `/` en Copilot Chat.',
+            'Harness Copilot: `.github/skills/<comando>/SKILL.md` · Harness Local: `.github/prompts/<comando>.prompt.md`.',
+            "La logica vive en ``$root/commands/``; skills/prompts solo delegan."
+        ) -join "`n"
+        Set-Content -Path '.github/copilot-instructions.md' -Value $copilotBody -Encoding UTF8
+        $cpNames = @()
+        Get-ChildItem -Path "$root/commands" -Filter *.md -File | ForEach-Object {
+            $n = $_.BaseName
+            $cpNames += $n
+            $cmdPath = "$root/commands/$n.md"
+            New-Item -ItemType Directory -Force -Path ".github/skills/$n" | Out-Null
+            $skill = @"
+---
+name: $n
+description: Ejecuta el flujo SDD /$n. Usar cuando el usuario invoque /$n o pida ese flujo del kit.
+disable-model-invocation: true
+---
+
+# /$n
+
+1. Abre y sigue **paso a paso** el archivo ``$cmdPath`` de este repositorio (fuente de verdad).
+2. Incluye cualquier argumento o contexto que el usuario escriba tras ``/$n``.
+3. No inventes pasos fuera de ese archivo ni de ``$root/rules/global-sdd.md``.
+"@
+            Set-Content -Path ".github/skills/$n/SKILL.md" -Value $skill.Trim() -Encoding UTF8
+            $prompt = @"
+---
+name: $n
+description: Ejecuta el flujo SDD: $n (harness Local)
+agent: agent
+---
+
+Lee y ejecuta paso a paso ``$cmdPath``. Incluye el contexto adicional del usuario.
+"@
+            Set-Content -Path ".github/prompts/$n.prompt.md" -Value $prompt.Trim() -Encoding UTF8
+        }
         Write-Host '[+] .github/copilot-instructions.md generado.' -ForegroundColor Green
+        Write-Host "[+] Copilot: skills + prompts para: $($cpNames -join ', ')" -ForegroundColor Green
         Write-Host "[+] Copilot: subagentes desde $root/subagents/ (sin carpeta nativa)." -ForegroundColor DarkGray
     }
     '3' {
@@ -115,16 +157,28 @@ switch ($choice) {
         $names = Get-ChildItem -Path "$root/commands" -Filter *.md -File | ForEach-Object { "'" + $_.BaseName + "'" }
         $list = $names -join ', '
         $tsLines = @(
+            "import { readFile } from 'node:fs/promises';",
+            "import { join } from 'node:path';",
+            '',
             'export default function (pi: any) {',
-            '  // Comandos del kit SDD (generados desde commands/ al instalar)',
+            '  // Inyecta el markdown del comando: modelos chicos alucinan si solo se les pide leerlo',
             "  const commands = [$list];",
+            "  const root = '$root';",
             '',
             '  commands.forEach((cmd) => {',
             '    pi.registerCommand(cmd, {',
             '      description: `Ejecuta el flujo SDD: ${cmd}`,',
             '      handler: async (args: string, ctx: any) => {',
+            '        const rel = join(root, ''commands'', `${cmd}.md`);',
+            '        let body = '''';',
+            '        try {',
+            '          body = await readFile(join(process.cwd(), rel), ''utf8'');',
+            '        } catch {',
+            '          ctx.ui?.notify?.(`No se pudo leer ${rel}. Abre Pi en la raiz del proyecto (donde esta ${root}/).`, ''error'');',
+            '          return;',
+            '        }',
             '        const extra = args?.trim() ? `\n\nContexto adicional del usuario: ${args.trim()}` : '''';',
-            ('        const prompt = `Por favor, lee y ejecuta paso a paso las instrucciones definidas en ' + $root + '/commands/${cmd}.md de este repositorio.${extra}`;'),
+            '        const prompt = `Ejecuta PASO A PASO el comando SDD /${cmd}. El archivo ya va INCLUIDO abajo: no inventes contenido ni placeholders.\n\n--- INICIO ${rel} ---\n${body}\n--- FIN ${rel} ---${extra}`;',
             '        if (ctx.isIdle()) {',
             '          pi.sendUserMessage(prompt);',
             '        } else {',

@@ -16,7 +16,7 @@ Abre con tu herramienta de lectura:
    - Agrupa lo cerrado por **dominio** (ej. `tasks`, `auth`).
    - Crea o actualiza `specs/<NNN>-<id>/history/<dominio>.md` (ruta real, ej. `001-api-tasks`) con la plantilla (texto íntegro de RF/HU/decisiones; append-only).
    - Crea o actualiza `specs/<NNN>-<id>/history/index.md` (una fila por dominio).
-   - Actualiza activos (`Ya implementado`, quita `[x]` archivados de `tasks.md`).
+   - Actualiza activos: `0. Ya implementado` en `spec.md` y quita de ahí las HU/CA/RF cerradas; quita `[x]` archivados de `tasks.md`.
    - Si el aprendizaje no cabe solo en history → **puntero** de una línea en `MEMORY.md`. Si ya hay **3** entradas recientes, **desplaza** la más antigua (el histórico íntegro queda en `history/`).
 
 ## Prohibido

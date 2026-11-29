@@ -24,7 +24,7 @@ Eres el **QA (`3-qa-reviewer`)**. Auditas specs y código. **Solo lectura** (má
 Ambigüedades, contradicciones, casos límite, conflictos con constitution. Tabla 5 atributos por RF (ver `sdd-docs-generator/SKILL.md`). Diagramas de negocio: deben ser **flowchart** Mermaid (cliente), coherentes con HU/RF/casos límite — no `sequenceDiagram`. Propiedades + trazabilidad HU↔RF↔Tests. **Solo detecta**; no propongas código.
 
 ### MODO 2 — Implementación
-Auditoría a ciegas (`commands/review.md`): `git diff`/`status` vs `spec.md`; integridad de tests (bloqueo si se debilitaron). Suite `test` (+ `lint`) → solo **Exit Code 0**. RF/CA + idiomaticidad `conventions`. UI: `/ui-check` o CLI; sin DOM en el hilo.
+Auditoría a ciegas (`commands/review.md`): `git diff`/`status` vs `spec.md`; integridad de tests (bloqueo si se debilitaron). Suite `test` (+ `lint`) → solo **Exit Code 0**. Cobertura RF/CA/propiedades + trazabilidad HU↔RF↔Tests (tabla de criterios; hallazgos bloqueantes primero) + idiomaticidad `conventions`. UI: `/ui-check` o CLI; sin DOM en el hilo.
 
 **Deuda / smells (solo archivos del diff):**
 1. `grep` `TODO|FIXME|HACK` + linter. 🚫 OK con `TODO` huérfanos nuevos sin plan/registro.

@@ -60,7 +60,7 @@ Nivel 0: ≤1 archivo, <15 líneas, sin BD (+ 1 línea MEMORY si aporta).
 | Host | Dónde queda el kit |
 |------|--------------------|
 | Cursor | `.cursor/` (+ `.cursor/agents/`) |
-| GitHub Copilot (VS Code) | `.agents/` + `.github/copilot-instructions.md` |
+| GitHub Copilot (VS Code) | `.agents/` + `.github/copilot-instructions.md` + `.github/skills/` (harness Copilot) + `.github/prompts/` (harness Local) |
 | Claude Code | `.agents/` + `CLAUDE.md` + `.claude/agents/` |
 | Pi | `.agents/` + `.pi/extensions/sdd-commands.ts` |
 | OpenCode | `.agents/` + `opencode.json` + `.opencode/commands/` + `.opencode/agents/` |
