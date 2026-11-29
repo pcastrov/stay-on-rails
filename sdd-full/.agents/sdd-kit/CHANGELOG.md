@@ -4,6 +4,26 @@ Formato: la primera entrada es la versión vigente del paquete (la que lee `/sdd
 
 ---
 
+## 4.3.0 — 2026-11-29
+
+### Agregado
+- **Gatekeeper `/sdd-archive`**: `spec.md` con `[x]` / HU sin archivar es **INMUTABLE**; nueva HU en el mismo módulo exige archive + `history/` antes (regla + pre-flight en `/sdd` y planner MODO 3).
+- **TDD estricto**: ciclo **RED → GREEN → REFACTOR** en `2-implementer` / `/implement` (AAA, Triangulation, Boy Scout acotado, selectores UI, 🚫 `.only`/hardcode).
+- **QA deuda/smells**: `3-qa-reviewer` / `/review` escanean `TODO|FIXME|HACK` + smells estructurales del diff; deuda mayor → `/refactor` (80/20).
+- **`/e2e` (`sdd-e2e`)**: Playwright multi-viewport (`desktop`/`tablet`/`mobile`), POM responsive-aware, sync reactiva (🚫 `waitForTimeout`), config CI-ready on-demand.
+- **`/refactor` (`sdd-refactor`)**: Safety Net / Approval Tests, micro-pasos Mikado/Parallel/Strangler, patrones SOLID solo si el problema lo exige.
+
+### Cambiado
+- Proyección nativa: `1-planner`…`5-refactor` → `sdd-planner`…`sdd-refactor`. Comandos OpenCode/Pi/Copilot = **todos** los `commands/*.md` (incluye `e2e`/`refactor`).
+- Listado "Archivos del paquete" + READMEs + instaladores alineados.
+
+### Migración
+1. `/sdd-update` (o reinstalar opciones 1/3/5).
+2. Verifica `.cursor/agents/` (o Claude/OpenCode) con `sdd-e2e` y `sdd-refactor`.
+3. Confirma slash `/e2e` y `/refactor` en el host.
+
+---
+
 ## 4.2.0 — 2026-11-12
 
 ### Agregado

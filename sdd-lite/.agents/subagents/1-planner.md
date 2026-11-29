@@ -13,6 +13,6 @@ MEMORY corto → ANCLAJE. Perfil en `AGENTS.md`. Spec por título. Plantilla `sp
 ## Modos
 1. **Qué**: ≤3 preguntas. Escribe Parte 1 (1 HU, CA, RN). ~tope Micro-Spec. 🛑 OK.
 2. **Cómo**: tras OK Qué, Parte 2 (diseño + ≤5 `- [ ]`) en el mismo `spec.md`. 🛑 OK. Pedido grande → divide.
-3. **Iterar**: IDs desde `history/index.md`. Respeta 1 HU / 5 tareas. 🛑.
+3. **Iterar**: Paso 0 = si `spec.md` tiene `[x]`/HU sin archivar → `/sdd-archive` primero. Paso 1 = IDs desde `history/index.md` + Parte 1 limpia (1 HU / ≤5 tareas). 🛑.
 4. **Archivar**: `history/<dominio>.md` ≤100 + fila en `index.md` ≤30. Quita cerrado de `spec.md`. ¿1 línea MEMORY? 🛑.
 5. **Trazabilidad**: RF↔tarea↔test ✅/⚠️/❌.

@@ -121,7 +121,7 @@ Crea o actualiza con datos reales del proyecto. **No** copies formatos largos de
   - **Proyecto existente**: detecta candidatos solo entre archivos versionados de las carpetas de `structure`: clases abstractas, bases, traits, mixins, helpers o componentes propios que usan dos o más módulos. Nunca incluyas clases del framework ni de `vendor/`/`node_modules/`, ni lo de las exclusiones "DRY en este stack". Muéstralos en el DETENTE para que el usuario confirme cuáles entran.
   - **Proyecto nuevo**: deja la tabla vacía con una fila de ejemplo comentada.
 - En **Convenciones**, anota solo lo propio del proyecto y sus desviaciones justificadas respecto a las guías de `conventions` (tienen prioridad sobre ellas); no copies las guías. Incluye la política DRY/KISS/YAGNI como consulta (`CONSULTA DE SIMPLICIDAD`) si aún no está.
-- **Forma de Trabajar**: flujo SDD con subagentes (`@1-planner.md`, `@2-implementer.md`, `@3-qa-reviewer.md`) y regla de histórico (`history/`, mover nunca borrar).
+- **Forma de Trabajar**: flujo SDD con subagentes (`@1-planner.md`…`@5-refactor.md` → nativos `sdd-*`) y regla de histórico (`history/`, mover nunca borrar). On-demand: `/e2e`, `/refactor`.
 - **Límites**:
   - **Siempre**: anclar (`[ANCLAJE]`: MEMORY → AGENTS → spec por título) **antes** de diagnosticar a fondo o editar; emitir Triage antes de mutar código/tests; no debilitar tests; consultar antes de refactor de diseño.
   - Qué preguntar antes y qué no hacer nunca (incluye: no barrer todos los specs; no contradecir MEMORY/spec candidato sin citar gap).
@@ -158,6 +158,8 @@ Crea o actualiza según **sección 6** de `init-templates.md`. Es **ventana desl
 | `/architect` | Subagente planner |
 | `/implement` | Subagente implementer (TDD) |
 | `/review` | Subagente QA reviewer |
+| `/e2e` | Subagente E2E Playwright (journeys; on-demand) |
+| `/refactor` | Subagente refactor seguro (on-demand) |
 | `/security` | Auditoría de seguridad e integración en specs |
 | `/validation-trace` | Valida trazabilidad HU ↔ RF ↔ arquitectura ↔ tests |
 | `/validation-properties` | Valida propiedades de corrección |

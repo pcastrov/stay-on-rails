@@ -1,5 +1,22 @@
 # Changelog — SDD Lite
 
+## 3.1.0 — 2026-11-29
+
+### Agregado
+- **INMUTABLE `spec.md`**: con `[x]` / HU sin archivar → `/sdd-archive` antes de nueva HU (pre-flight `/sdd` + planner Iterar).
+- **Micro-TDD**: test AAA antes → rojo → mínimo limpio → Boy Scout del tocado; 🚫 magic/`.only`.
+- **QA deuda**: grep `TODO|FIXME|HACK` + oler deuda → `/refactor` si es mayor.
+- **`/e2e` (`sdd-e2e`)**: Lean — 1 Happy Path transversal, POM mínimo, multi-viewport CI-ready.
+- **`/refactor` (`sdd-refactor`)**: Lean — Safety Net/Approval → micro-pasos → tests verdes.
+
+### Cambiado
+- Subagentes `4-e2e` / `5-refactor` en paquete y proyección nativa. Comandos host = todos los `commands/*.md`.
+
+### Migración
+`/sdd-update` o reinstalar. Confirma `sdd-e2e` / `sdd-refactor` y slash `/e2e` `/refactor`.
+
+---
+
 ## 3.0.0 — 2026-11-12
 
 SDD Lite Compacto (Full Compacto para 8K–32K). **Cambio mayor.**

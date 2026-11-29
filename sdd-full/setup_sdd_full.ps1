@@ -1,4 +1,4 @@
-# setup_sdd_full.ps1 - Instalador de stay-on-rails SDD-Full (Windows PowerShell)
+﻿# setup_sdd_full.ps1 - Instalador de stay-on-rails SDD-Full (Windows PowerShell)
 # Uso:
 #   powershell -ExecutionPolicy Bypass -File ruta\a\sdd-full\setup_sdd_full.ps1 -ProjectPath "C:\ruta\a\tu-proyecto"
 # Texto sin tildes a proposito (compatibilidad con PowerShell 5.1).
@@ -71,7 +71,9 @@ function Project-NativeAgents {
     $pairs = @(
         @{ Src = '1-planner'; Name = 'sdd-planner' },
         @{ Src = '2-implementer'; Name = 'sdd-implementer' },
-        @{ Src = '3-qa-reviewer'; Name = 'sdd-qa-reviewer' }
+        @{ Src = '3-qa-reviewer'; Name = 'sdd-qa-reviewer' },
+        @{ Src = '4-e2e'; Name = 'sdd-e2e' },
+        @{ Src = '5-refactor'; Name = 'sdd-refactor' }
     )
     foreach ($p in $pairs) {
         $srcFile = Join-Path $root "subagents/$($p.Src).md"
@@ -86,7 +88,7 @@ function Project-NativeAgents {
         Set-Content -Path (Join-Path $Dest "$($p.Name).md") -Value $content -Encoding UTF8 -NoNewline
         Add-Content -Path (Join-Path $Dest "$($p.Name).md") -Value '' -Encoding UTF8
     }
-    Write-Host "[+] Subagentes nativos en $Dest/ (sdd-planner, sdd-implementer, sdd-qa-reviewer)." -ForegroundColor Green
+    Write-Host "[+] Subagentes nativos en $Dest/ (sdd-planner … sdd-refactor)." -ForegroundColor Green
 }
 
 $ruleFile = if ($choice -eq '1') { 'global-sdd.mdc' } else { 'global-sdd.md' }

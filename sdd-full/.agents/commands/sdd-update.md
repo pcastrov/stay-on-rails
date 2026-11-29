@@ -48,20 +48,19 @@ Si la extensión instalada no corresponde al host (p. ej. Cursor con `.md`, u ot
      - **Carga automática** (Cursor alwaysApply; OpenCode con `instructions` → `global-sdd.md`; Claude/Copilot con puente): escribe **GATE compacto** (§1). Si hay GATE completo duplicado → **reemplázalo** por el puntero de 3 líneas (ahorro de tokens; la fuente de verdad es `rules/global-sdd.md` §0).
      - **Sin carga automática** (Pi o chat libre sin `instructions`/puente): escribe **GATE completo** (§2) con `[ANCLAJE]` + `[TRIAGE SDD]`. Si falta ANCLAJE → actualiza al completo.
    - Tras escribir: verificar puntero a `global-sdd` §0 (hosts con auto-carga) **o** `[ANCLAJE]` en el GATE completo (Pi/chat libre).
-   - **OpenCode**: si existe `opencode.json` / `.opencode/` o el usuario usa OpenCode: (1) `instructions` debe incluir `".agents/rules/global-sdd.md"`; (2) regenera `.opencode/commands/<nombre>.md` por cada `commands/*.md` del kit (template: leer y ejecutar esa ruta; `$ARGUMENTS`). OpenCode **no** lee `.agents/commands/` como slash — solo `.opencode/commands/`. No borres otras claves de `opencode.json`.
-   - **Pi**: si existe `.pi/extensions/` o el usuario usa Pi: regenera `.pi/extensions/sdd-commands.ts` leyendo e **inyectando** el cuerpo de cada `commands/*.md` en el `sendUserMessage` (no solo pedir “lee el archivo”; modelos locales inventan placeholders).
-   - **GitHub Copilot (VS Code) — *delegate session***: regenera `.github/skills/<nombre>/SKILL.md` (`disable-model-invocation: true`) y `.github/prompts/<nombre>.prompt.md`. **Local** → prompts; **Copilot** → skills. Con modelos locales recomendar delegate **Local**.
+   - **OpenCode**: si existe `opencode.json` / `.opencode/` o el usuario usa OpenCode: (1) `instructions` debe incluir `".agents/rules/global-sdd.md"`; (2) regenera `.opencode/commands/<nombre>.md` por **cada** `commands/*.md` del kit (incluye `e2e.md`, `refactor.md` y el resto; template: leer y ejecutar esa ruta; `$ARGUMENTS`). OpenCode **no** lee `.agents/commands/` como slash — solo `.opencode/commands/`. No borres otras claves de `opencode.json`.
+   - **Pi**: si existe `.pi/extensions/` o el usuario usa Pi: regenera `.pi/extensions/sdd-commands.ts` leyendo e **inyectando** el cuerpo de **cada** `commands/*.md` (incluye `e2e`/`refactor`) en el `sendUserMessage` (no solo pedir “lee el archivo”; modelos locales inventan placeholders).
+   - **GitHub Copilot (VS Code) — *delegate session***: regenera `.github/skills/<nombre>/SKILL.md` (`disable-model-invocation: true`) y `.github/prompts/<nombre>.prompt.md` por **cada** `commands/*.md` del kit (incluye `e2e`/`refactor`). **Local** → prompts; **Copilot** → skills. Con modelos locales recomendar delegate **Local**.
    - **Rename `/init` → `/sdd-init`**: si aún existe `commands/init.md` (o `.opencode/commands/init.md` / `.github/prompts/init.prompt.md` / registro Pi `init`), elimínalo tras instalar `sdd-init` para no chocar con el `/init` built-in de OpenCode.
    - Si existe `<laravel-boost-guidelines>`: propone eliminarlo o ≤5 líneas y `boost.json` con `"guidelines": false`, `"mcp": true`.
    - Higiene MCP: `/mcp-mode` y `/ui-check`.
    - Solo escribe tras confirmación.
 8. **Migración de historial (pregunta siempre)**: si algún módulo real bajo `specs/<NNN>-<id>/` tiene `history.md` monolítico, **pregunta** si migrarlo. Con "sí", invoca `@1-planner.md` para separarlo en `history/index.md` + `history/<dominio>.md` **sin resumir ni perder decisiones**; muestra el plan de dominios antes de escribir y no borres `history.md` hasta que el usuario confirme el resultado. Con "no", déjalo (sigue siendo legible por ID) y recuérdalo en el resumen.
-9. **Subagentes nativos aislados** (origen siempre `subagents/1-planner.md`, `2-implementer.md`, `3-qa-reviewer.md` del kit; destino con nombres `sdd-planner.md`, `sdd-implementer.md`, `sdd-qa-reviewer.md`):
-   - Copia el origen **tal cual** (frontmatter `name`/`description` + permisos por rol; **sin** añadir `model:` — heredan el del entorno).
-   - Cursor: `.cursor/agents/` (si la raíz es `.cursor/`, proyecta ahí; sin `mode`).
-   - Claude Code: `.claude/agents/` (si existe o hay `CLAUDE.md`).
-   - OpenCode: `.opencode/agents/` e inserta `mode: subagent` en el frontmatter (tras `description`).
-   - Copilot / Pi: no crean carpeta nativa; leen `<raíz>/subagents/`.
-   - No inventes contenido: copia desde el origen del paquete tras el paso 5.
+9. **Subagentes nativos aislados** — mapeo exacto (origen → destino):
+   `1-planner` → `sdd-planner` · `2-implementer` → `sdd-implementer` · `3-qa-reviewer` → `sdd-qa-reviewer` · `4-e2e` → `sdd-e2e` · `5-refactor` → `sdd-refactor`
+   - Copia el origen **tal cual** (frontmatter `name`/`description` + permisos; **sin** `model:`).
+   - Cursor: `.cursor/agents/` (sin `mode`). Claude: `.claude/agents/`. OpenCode: `.opencode/agents/` + `mode: subagent`.
+   - Copilot / Pi: leen `<raíz>/subagents/` (sin carpeta nativa).
+   - No inventes contenido: copia tras el paso 5. La proyección de **comandos** (`e2e.md`, `refactor.md`, resto de `commands/*.md`) es del paso 7 (OpenCode / Pi / Copilot), no de este paso.
 10. 🛑 Resumen (archivos reemplazados, preservados y omitidos por la protección; correcciones de `AGENTS.md`; proyecciones de agents; migraciones) + confirmación antes de escribir.
 11. Actualiza `version` y `source` en `sdd-kit.md` (URL pública `https://github.com/pcastrov/stay-on-rails` o la ruta local a `sdd-full` usada; **nunca** dejes `agenticAI` en `source` tras un update exitoso).

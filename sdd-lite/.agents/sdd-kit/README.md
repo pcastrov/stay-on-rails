@@ -36,9 +36,9 @@ Copia `sdd-lite/.agents/` → `.cursor/` (Cursor) o `.agents/` (otros). No combi
 ```text
 sdd-kit.md · sdd-kit/README.md · sdd-kit/CHANGELOG.md
 rules/global-sdd.md
-subagents/1-planner.md · 2-implementer.md · 3-qa-reviewer.md
-commands/… · skills/…
+subagents/1-planner.md · 2-implementer.md · 3-qa-reviewer.md · 4-e2e.md · 5-refactor.md
+commands/… (incluye e2e.md · refactor.md) · skills/…
 ```
 
 ## Hosts
-Nativos: `.cursor/agents/`, `.claude/agents/`, `.opencode/agents/` (`mode: subagent`). Copilot/Pi: `subagents/` + chat limpio entre tareas.
+Nativos: `.cursor/agents/`, `.claude/agents/`, `.opencode/agents/` (`mode: subagent`) — mapeo `1…5` → `sdd-planner`…`sdd-refactor`. Copilot/Pi: `subagents/` + chat limpio. On-demand: `/e2e`, `/refactor`.

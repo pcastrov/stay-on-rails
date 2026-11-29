@@ -152,13 +152,16 @@ specs/001-api-tasks/          # ejemplo REAL (nunca uses "NNN" literal)
 - Al crear un módulo nuevo: lista `specs/`, toma el máximo número existente + 1 (si no hay ninguno → `001`), y elige el id según el dominio real (retrofit / `/sdd` / planner). Ejemplo: `specs/001-gestor-tareas/`.
 - `/sdd-init` **no** crea módulos bajo `specs/`; como mucho puede dejar `specs/` vacío. El primer módulo lo crean `/sdd`, `/architect` o `/retrofit` con nombre real.
 
+### Spec activo inmutable
+- Un `spec.md` con ítems `[x]` (o HU previa sin archivar) es **INMUTABLE**. Nueva HU en el mismo módulo → `/sdd-archive` primero + `history/`. 🚫 Sobrescribir Qué/Cómo/tareas en caliente.
+
 Diagramas vigentes se actualizan in-place. **Lectura corta (tokens)**: elige el módulo por **título/id de carpeta** (no abras todos); dentro: sección 0 + RF/RNF vigentes → `tasks.md` → `history/index.md` y **solo** el dominio que el índice indique. Cierre: mover al `history/<dominio>.md` correspondiente; **nunca borrar ni resumir** decisiones arquitectónicas (se segmentan por dominio, no se compactan). Si el aprendizaje no cabe solo en history, deja un **puntero** en `MEMORY.md`. IDs `HU`/`RF`/`RN`/`P`/`T`/`S` estables.
 
 ## 7. Flujo SDD (Fases 1-8)
 1 Spec → 2 QA spec → 3 Plan/tareas → 4 QA arquitectura → 5 QA tareas → 6 TDD → 7 QA final → 8 Cierre `history/`. Detalle y orquestación: `/sdd`.
 
 ## 8. Comandos
-`/validation-trace`, `/validation-properties`, `/sdd-archive`, `/sdd-update`, `/ui-check`, `/mcp-mode`.
+`/validation-trace`, `/validation-properties`, `/sdd-archive`, `/sdd-update`, `/ui-check`, `/mcp-mode`, `/e2e`, `/refactor` (on-demand; detalle solo al invocar).
 
 ## 9. Calidad de Specs
 5 atributos, tipos RF/RNF/HU/RN, MoSCoW, trazabilidad HU↔RF↔archivos↔tests↔propiedades: skill `sdd-docs-generator`.

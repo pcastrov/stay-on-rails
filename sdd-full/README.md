@@ -2,7 +2,7 @@
 
 Edición Full de **stay-on-rails** (framework SDD ligero, declarativo y sin dependencias). Para herramientas agénticas avanzadas (**Cursor, Claude Code, GitHub Copilot, Pi, OpenCode**) y modelos frontier (ventanas grandes). Flujo completo: Triage + 8 fases, subagentes, diagramas, propiedades y QA a ciegas.
 
-Versión del paquete: **4.2.0** — ver [`.agents/sdd-kit.md`](.agents/sdd-kit.md) · Guía del flujo: [`.agents/sdd-kit/README.md`](.agents/sdd-kit/README.md) · [CHANGELOG](.agents/sdd-kit/CHANGELOG.md)
+Versión del paquete: **4.3.0** — ver [`.agents/sdd-kit.md`](.agents/sdd-kit.md) · Guía del flujo: [`.agents/sdd-kit/README.md`](.agents/sdd-kit/README.md) · [CHANGELOG](.agents/sdd-kit/CHANGELOG.md)
 
 No combines con **SDD Lite**. Comparativa Full vs Lite: [README de la raíz](../README.md).
 
@@ -24,7 +24,7 @@ sdd-full/
     ├── rules/
     │   └── global-sdd.md     ← ANCLAJE + Triage Gate, DRY/KISS/YAGNI, integridad de tests
     ├── commands/             ← slash commands (/sdd-init, /sdd, …)
-    ├── subagents/            ← roles: planner, implementer, QA
+    ├── subagents/            ← planner, implementer, QA, e2e, refactor
     └── skills/
         ├── sdd-docs-generator/   ← plantillas de specs / history / diagramas
         └── stack-conventions/    ← guías opcionales por framework
@@ -60,6 +60,8 @@ tu-proyecto/
 | `/architect` | Subagente planner: spec, plan+`tasks.md`, iteración, trazabilidad, propiedades o cierre (MODO 6). |
 | `/implement` | Subagente implementer: **una** tarea de `tasks.md` con TDD; marca `- [x]`; no archiva. |
 | `/review` | QA a ciegas: `git diff` vs `spec.md` + suite en terminal (Exit Code 0); tabla SÍ/NO. |
+| `/e2e` | Critical User Journeys Playwright (multi-viewport; on-demand). |
+| `/refactor` | Refactor seguro con Safety Net / Approval (on-demand). |
 | `/sdd-archive` | Cierra la iteración: `history/index.md` + `history/<dominio>.md` (prohíbe inventar otros nombres). |
 | `/retrofit` | Ingeniería inversa de código existente → specs + history por dominio + deuda. |
 | `/sdd-update` | Actualiza el kit en el sitio (`.cursor/` o `.agents/`); no toca tus skills; pregunta antes de migrar `history.md`. |
@@ -73,7 +75,7 @@ tu-proyecto/
 
 ## Subagentes (`subagents/` → proyección nativa)
 
-Origen único: `subagents/1-planner.md`, `2-implementer.md`, `3-qa-reviewer.md` (frontmatter `name`: `sdd-planner` / `sdd-implementer` / `sdd-qa-reviewer`).
+Origen único: `1-planner`…`5-refactor` → `sdd-planner` / `sdd-implementer` / `sdd-qa-reviewer` / `sdd-e2e` / `sdd-refactor`.
 
 | Host | Dónde viven al instalar |
 |------|-------------------------|
@@ -87,8 +89,10 @@ Origen único: `subagents/1-planner.md`, `2-implementer.md`, `3-qa-reviewer.md` 
 | `1-planner.md` | Spec, plan, tasks, diagramas, cierre | Escritura solo `specs/**` + `MEMORY.md` |
 | `2-implementer.md` | TDD + fixes de QA; no archiva | Único con escritura completa de código/tests |
 | `3-qa-reviewer.md` | Auditoría a ciegas; Exit Code 0; diagnóstico accionable | Lectura + Bash; **sin** editar archivos |
+| `4-e2e.md` | Playwright CUJ multi-viewport (`/e2e`) | `e2e/` + config Playwright |
+| `5-refactor.md` | Refactor seguro (`/refactor`) | Alcance + Approval tests |
 
-Sin `model:` fijo (heredan el del entorno). En Cursor/Claude/OpenCode, `/sdd` **delegan** al nativo aislado; en Copilot/Pi → chat limpio antes de `/implement` y `/review`.
+Sin `model:` fijo (heredan el del entorno). En Cursor/Claude/OpenCode, `/sdd` **delegan** al nativo aislado; en Copilot/Pi → chat limpio antes de `/implement` y `/review`. `/e2e` y `/refactor` son on-demand.
 
 ---
 

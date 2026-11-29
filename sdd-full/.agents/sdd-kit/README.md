@@ -189,8 +189,10 @@ Nunca se ignora el rojo. Crear tests nuevos (TDD) sí está permitido. El QA rev
 | Subagente | Name nativo | Rol | Escribe en |
 |-----------|--------------|-----|------------|
 | `1-planner` | `sdd-planner` | Spec + flowchart negocio + plan/secuencia + tasks + cierre | Solo `specs/**` + `MEMORY.md` |
-| `2-implementer` | `sdd-implementer` | Una tarea TDD (rojo → verde) | Código y tests |
-| `3-qa-reviewer` | `sdd-qa-reviewer` | Auditoría a ciegas; `VEREDICTO: APROBADO` / `CAMBIOS NECESARIOS` | Nada (solo lectura) |
+| `2-implementer` | `sdd-implementer` | Una tarea TDD (RED→GREEN→REFACTOR) | Código y tests |
+| `3-qa-reviewer` | `sdd-qa-reviewer` | Auditoría a ciegas; deuda/smells del diff | Nada (solo lectura) |
+| `4-e2e` | `sdd-e2e` | Playwright CUJ multi-viewport (on-demand `/e2e`) | `e2e/` + config Playwright |
+| `5-refactor` | `sdd-refactor` | Refactor seguro + Safety Net (on-demand `/refactor`) | Alcance + Approval tests |
 
 Proyección: `.cursor/agents/`, `.claude/agents/`, `.opencode/agents/` (`mode: subagent`). Copilot/Pi leen `subagents/`. Orquestadores delegan en contexto aislado cuando hay nativos.
 
@@ -217,6 +219,8 @@ Proyección: `.cursor/agents/`, `.claude/agents/`, `.opencode/agents/` (`mode: s
 | `/architect` | Subagente planner (modos 1-6) |
 | `/implement` | Subagente implementer (TDD) |
 | `/review` | Subagente QA reviewer (modos 1-4) |
+| `/e2e` | Critical User Journeys Playwright (on-demand; `sdd-e2e`) |
+| `/refactor` | Refactor seguro con Safety Net (on-demand; `sdd-refactor`) |
 | `/security` | Auditoría de seguridad (skill del stack o checklist OWASP) e integración en specs |
 | `/validation-trace` | Trazabilidad HU ↔ RF ↔ arquitectura ↔ tests |
 | `/validation-properties` | Validación y generación de propiedades de corrección |
@@ -239,12 +243,16 @@ rules/global-sdd.md
 subagents/1-planner.md
 subagents/2-implementer.md
 subagents/3-qa-reviewer.md
+subagents/4-e2e.md
+subagents/5-refactor.md
 commands/sdd.md
 commands/sdd-init.md
 commands/retrofit.md
 commands/architect.md
 commands/implement.md
 commands/review.md
+commands/e2e.md
+commands/refactor.md
 commands/security.md
 commands/validation-trace.md
 commands/validation-properties.md

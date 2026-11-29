@@ -14,15 +14,17 @@ B) Todas seguidas — continuo hasta terminar el lote o hasta un fallo
 ```
 Sin respuesta clara → **A**.
 
-## Ciclo
-1. Emite `[ANCLAJE]` y `[TRIAGE SDD]` si aún no están en el hilo.
-2. Elige la siguiente `- [ ]` de `tasks.md` (o MODO C Nivel 0). TDD: rojo → verde → marca `- [x]`.
-3. Fallos → `REPORTE DE FALLO` (no debilitar tests). UI → `/ui-check`.
-4. **Modo A**: 🛑 tras cada tarea; pregunta si continúa con la siguiente.
-5. **Modo B**: sigue con la siguiente sin preguntar; 🛑 solo al fallo o al acabar el lote.
-6. Cierre Nivel 0 / aprendizaje útil → ¿línea mínima en `MEMORY.md`?
+## Ciclo (Test-First)
+1. Siguiente `- [ ]` de `tasks.md` (o MODO C).
+2. **RED** → tests desde CA del `spec.md` **antes** de prod; corre solo el archivo de test → falla correcto.
+3. **GREEN** → mínimo + triangulation (2–3 + edge). 🚫 hardcode.
+4. **♻ REFACTOR** → Boy Scout solo del diff: sin magic/dead code; ciclomática ≤10; DRY local vs shared; 🚫 patrones pesados en lógica simple; verde.
+5. AAA; UI: `getByRole` > `getByLabel` > `getByText` > `getByTestId`; 🚫 `.only`.
+6. Fallo → `REPORTE DE FALLO`. UI → `/ui-check`.
+7. Modo A: 🛑 tras cada `- [x]`. Modo B: sigue hasta fallo/fin.
+8. Todo `[x]` → HU **cerrada**. 🚫 Nueva HU en este `spec.md`. → hilo limpio `/review` → `/sdd-archive` (o `/e2e` si journey transversal).
+9. Nivel 0 útil → ¿línea MEMORY?
 
-## Qué NO haces tú
-- No archives (`/sdd-archive` / planner MODO 6).
-- No crees `history/tareas_completadas.md`.
-- Si todas quedaron `- [x]`: avisa → abre **hilo limpio** para `/review` (estado ya en `spec`/`plan`/`tasks`/`MEMORY`) y luego `/sdd-archive`.
+## Qué NO haces
+- No archives. No crees `history/tareas_completadas.md`.
+- No sobrescribas `spec.md` cerrado para abrir otra HU.

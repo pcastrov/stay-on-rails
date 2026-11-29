@@ -54,8 +54,10 @@ Antes de escribir cualquier entregable, **abre** la plantilla correspondiente en
 2. Escribe **solo** `tasks.md` (`tasks-template.md`: `- [ ] **T1** …`; máx 10; RF Must → blocker/required).
 3. 🛑 **DETENTE**: pide aprobación de las tareas. Recuerda que antes del TDD el orquestador preguntará `[CADENCIA TDD]` (A una-a-una | B lote).
 
-### MODO 3 — Iteración
-Actualiza `spec.md` (+ diagramas negocio). Continúa IDs desde histórico. 🛑 no toques plan/tasks hasta aprobación de la spec.
+### MODO 3 — Iteración (nueva HU)
+0. Si `spec.md` tiene `[x]` o HU previa sin archivar → 🛑 exige `/sdd-archive` (MODO 6) **antes**. 🚫 Sobrescribir.
+1. Tras archive: IDs desde `history/index.md`; escribe **nueva** Parte 1 limpia (+ diagramas negocio si aplica).
+2. 🛑 no toques plan/tasks hasta OK de la spec.
 
 ### MODO 4 — Trazabilidad
 Verifica HU → RF → archivo → test → propiedad. Reporte ✅/⚠️/❌.

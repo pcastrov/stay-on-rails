@@ -65,7 +65,7 @@ project_native_agents() {
     local add_mode="${2:-0}"
     mkdir -p "$dest"
     local pair src name srcf
-    for pair in "1-planner:sdd-planner" "2-implementer:sdd-implementer" "3-qa-reviewer:sdd-qa-reviewer"; do
+    for pair in "1-planner:sdd-planner" "2-implementer:sdd-implementer" "3-qa-reviewer:sdd-qa-reviewer" "4-e2e:sdd-e2e" "5-refactor:sdd-refactor"; do
         src="${pair%%:*}"
         name="${pair##*:}"
         srcf="$ROOT/subagents/$src.md"
@@ -86,7 +86,7 @@ project_native_agents() {
             cp "$srcf" "$dest/$name.md"
         fi
     done
-    echo "[+] Subagentes nativos en $dest/ (sdd-planner, sdd-implementer, sdd-qa-reviewer)."
+    echo "[+] Subagentes nativos en $dest/ (sdd-planner … sdd-refactor)."
 }
 
 if [ "$choice" = "1" ]; then RULE_FILE="global-sdd.mdc"; else RULE_FILE="global-sdd.md"; fi

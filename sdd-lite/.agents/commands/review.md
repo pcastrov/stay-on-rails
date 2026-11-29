@@ -18,5 +18,6 @@ Crea tests faltantes; **no** edites producción.
 | Cero fuera de alcance | | |
 | Cero prints/logs residuales | | |
 | Exit Code 0 (tests; lint si aplica) | | |
+| Sin TODO/FIXME/HACK huérfanos nuevos en el diff | | |
 
-Cualquier NO → `CAMBIOS NECESARIOS`. Todo SÍ → `APROBADO` → `/sdd-archive` si no quedan `- [ ]`.
+Cualquier NO → `CAMBIOS NECESARIOS`. Todo SÍ → `APROBADO` → `/sdd-archive` si no quedan `- [ ]`. Deuda mayor → `/refactor`.

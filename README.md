@@ -14,7 +14,7 @@ Este repo **no** es una app: son **dos ediciones** del kit (Full y Lite) listas 
 
 | Principio | Qué significa en el kit |
 |-----------|--------------------------|
-| **SDD** | Full 4.2+: ANCLAJE + Triage + subagentes nativos. Lite 3.0: ANCLAJE corto + **Micro-Spec** (1 HU / ≤5 tareas, 2 paradas Qué/Cómo) para 8K–32K. Nivel 0 edita directo; Nivel 1 no emite código hasta spec OK. |
+| **SDD** | Full 4.3+: ANCLAJE + Triage + subagentes nativos (+ `/e2e`, `/refactor` on-demand). Lite 3.1: ANCLAJE corto + **Micro-Spec** (1 HU / ≤5 tareas, 2 paradas Qué/Cómo) para 8K–32K. Nivel 0 edita directo; Nivel 1 no emite código hasta spec OK. |
 | **DRY** | Antes de crear algo, se busca lo existente (`Código Compartido` + módulo activo). Reutilizar se **propone**, nunca se impone. |
 | **KISS** | Sin capas, abstracciones ni patrones que el requisito no necesite. |
 | **YAGNI** | Nada que ningún requisito (`RF`) pida hoy. |
@@ -27,7 +27,7 @@ DRY/KISS/YAGNI son **consultas** (`CONSULTA DE SIMPLICIDAD`): el agente pregunta
 
 ## Elige tu edición
 
-| | **SDD Full** (v4.2+) | **SDD Lite Compacto** (v3.0+) |
+| | **SDD Full** (v4.3+) | **SDD Lite Compacto** (v3.1+) |
 |---|---|---|
 | **Carpeta** | [`sdd-full/`](sdd-full/) | [`sdd-lite/`](sdd-lite/) |
 | **Para quién** | Frontier / ventanas grandes | Compacto: locales **8B–14B** o cloud con topes bajos |
@@ -35,7 +35,8 @@ DRY/KISS/YAGNI son **consultas** (`CONSULTA DE SIMPLICIDAD`): el agente pregunta
 | **Flujo** | ANCLAJE + Triage + fases; flowchart + secuencia; subagentes nativos | ANCLAJE + Micro-Spec (Qué🛑/Cómo🛑) + TDD aislado |
 | **Specs** | `spec` + `plan` + `tasks` + history íntegro | Un `spec.md` (1 HU · ≤5 tareas · ~85 líneas) + shards ≤100 |
 | **Memoria** | MEMORY + history detalle | MEMORY ≤30 (activa) + shards condensados |
-| **QA (`/review`)** | A ciegas: diff + suite | Tabla 4 criterios; crea tests; runners silenciosos |
+| **QA (`/review`)** | A ciegas: diff + suite + deuda/smells | Tabla compacta; crea tests; runners silenciosos |
+| **On-demand** | `/e2e` (Playwright CUJ) · `/refactor` (Safety Net) | Lean `/e2e` · Lean `/refactor` |
 | **Convenciones** | Opcionales (stack-conventions) | Opcionales condensadas + `on-demand-tools` |
 
 **No instales Full y Lite a la vez** en el mismo proyecto.
