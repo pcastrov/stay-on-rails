@@ -1,12 +1,13 @@
-# SDD Lite Compacto (v3.0.0) — stay-on-rails
+# SDD Lite Compacto (v3.1.0) — stay-on-rails
 
 Edición Lite de **stay-on-rails** (framework SDD ligero, declarativo y sin dependencias). Compacta (Micro-Spec, topes bajos) para ventanas **8K / 16K / 32K**. Misma familia de hosts que Full; **recomendación** según si el modelo es local o no.
 
 - GPU tipica de diseño ~8 GB · modelos locales **8B–14B** cuantizados (Ollama)
 - Micro-Specs + MEMORY activa + 2 paradas (Qué / Cómo) + aislamiento de contexto
 - Sin `plan.md`/`tasks.md`/diagramas; history condensado; `on-demand-tools`; QA determinista
+- On-demand: `/e2e` (Happy Path) · `/refactor` (Safety Net lean)
 
-Versión: **3.0.0** — [`.agents/sdd-kit.md`](.agents/sdd-kit.md) · [CHANGELOG](.agents/sdd-kit/CHANGELOG.md) · [Guía](.agents/sdd-kit/README.md)
+Versión: **3.1.0** — [`.agents/sdd-kit.md`](.agents/sdd-kit.md) · [CHANGELOG](.agents/sdd-kit/CHANGELOG.md) · [Guía](.agents/sdd-kit/README.md)
 
 No combines con **SDD Full**. Comparativa: [README raíz](../README.md).
 
@@ -50,7 +51,7 @@ specs/001-<id>/
 ## Flujo
 
 `/sdd-init` → **[ANCLAJE]** → Triage →  
-Nivel 1: **Qué** 🛑 OK → **Cómo+Tareas** 🛑 OK → cadencia A|B → `/implement` (nativo aislado o chat limpio) → `/review` → `/sdd-archive`
+Nivel 1: **Qué** 🛑 OK → **Cómo+Tareas** 🛑 OK → cadencia A|B → `/implement` (nativo aislado o chat limpio) → `/review` → `/sdd-archive` · on-demand `/e2e` `/refactor`
 
 Nivel 0: ≤1 archivo, <15 líneas, sin BD (+ 1 línea MEMORY si aporta).
 
@@ -59,7 +60,7 @@ Nivel 0: ≤1 archivo, <15 líneas, sin BD (+ 1 línea MEMORY si aporta).
 | Host | Dónde queda el kit |
 |------|--------------------|
 | Cursor | `.cursor/` (+ `.cursor/agents/`) |
-| GitHub Copilot (VS Code) | `.agents/` + `.github/copilot-instructions.md` |
+| GitHub Copilot (VS Code) | `.agents/` + `.github/copilot-instructions.md` + `.github/skills/` (harness Copilot) + `.github/prompts/` (harness Local) |
 | Claude Code | `.agents/` + `CLAUDE.md` + `.claude/agents/` |
 | Pi | `.agents/` + `.pi/extensions/sdd-commands.ts` |
 | OpenCode | `.agents/` + `opencode.json` + `.opencode/commands/` + `.opencode/agents/` |

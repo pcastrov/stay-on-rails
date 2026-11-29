@@ -14,7 +14,7 @@ Este comando prepara cualquier proyecto de software (existente o nuevo, en cualq
 ### PASO 0 — Plantillas (lazy loading)
 Antes de redactar o escribir la Trinidad, abre con la herramienta de lectura:
 `skills/sdd-docs-generator/references/init-templates.md`
-Ahí están: GATE compacto / GATE completo, Perfil técnico, Código Compartido, `constitution.md` y `MEMORY.md`. **No inventes** esas plantillas de memoria.
+Ahí están: GATE compacto / GATE completo, Perfil técnico, Código Compartido, `constitution.md`, `MEMORY.md` y Laravel Boost (§7). **No inventes** esas plantillas de memoria.
 
 ### PASO 1: Verificar el Flujo SDD
 1. Comprueba que existan `rules/global-sdd.md`, `subagents/1-planner.md` y `sdd-kit.md`. **Detecta la carpeta raíz del framework** (`.cursor/` si el host es Cursor, `.agents/` en otro caso; la que contenga `sdd-kit.md`) y úsala como `<raíz>` al escribir cualquier ruta en `AGENTS.md`, constitution o puentes. Nunca escribas la otra. Las reglas llevan la extensión del host: **`.mdc` en Cursor**, `.md` en los demás (`rules/global-sdd.mdc` / `rules/stack-[nombre].mdc` vs `.md`).
@@ -61,33 +61,7 @@ Si `lint` no está configurado o no cubre las reglas "Debe" de las guías elegid
 Complementan las guías de `stack-conventions`. No forman parte del paquete SDD y no se copian dentro de él. Inclúyelas en el resumen del DETENTE; solo se ejecutan tras la aprobación.
 
 #### Laravel → Laravel Boost (instalación por defecto)
-Si `conventions` incluye `laravel` (o existe `laravel/framework` en `composer.json`):
-
-1. Comprueba si `laravel/boost` ya está en `composer.json` / `composer show laravel/boost`.
-2. En el borrador del DETENTE, propone **instalar Laravel Boost** como acción por defecto (el usuario puede rechazarlo). Explica qué aporta:
-   - MCP `laravel-boost` (inspección de la app, esquema y consultas de BD, logs, URLs).
-   - Herramienta **Search Docs**: documentación oficial indexada de los paquetes instalados (Laravel, Filament, Livewire, etc.).
-   - Guidelines en `AGENTS.md` (bloque `<laravel-boost-guidelines>`) y skills en `skills/`.
-3. Tras la aprobación, en este orden:
-   1. Si no está instalado: `composer require laravel/boost --dev`.
-   2. Si no existe `boost.json` en la raíz, créalo con al menos:
-
-      ```json
-      {
-        "agents": ["cursor"],
-        "guidelines": false,
-        "mcp": true,
-        "packages": [],
-        "skills": []
-      }
-      ```
-
-      Así el instalador registra el MCP **sin** inyectar el bloque gigante `<laravel-boost-guidelines>` en `AGENTS.md` (ahorro de miles de tokens por turno). Las guías de código son `stack-conventions` (`laravel` / `filament`). Si el usuario insiste en guidelines de Boost, puede poner `"guidelines": true` a sabiendas del coste.
-   3. Ejecuta `php artisan boost:install`. Preferible **interactivo** (sin `--no-interaction`) para que el usuario confirme agentes y paquetes. Si el entorno no permite prompts, usa `php artisan boost:install --no-interaction` **solo** después de haber escrito el `boost.json` anterior.
-   4. Si el proyecto usa Laravel Sail, verifica que el archivo MCP del host (`mcp.json`) use `./vendor/bin/sail` como `command` y `["artisan", "boost:mcp"]` como `args`; si no, ajústalo.
-   5. Avisa al usuario que active el servidor MCP `laravel-boost` en los settings MCP de su host (en Cursor: Command Palette → `/open MCP Settings`).
-4. **Coexistencia con SDD**: Con `"guidelines": false`, Boost **no** debe llenar `AGENTS.md` de reglas genéricas. Si aparece `<laravel-boost-guidelines>`, propón **eliminarlo** (deja 3–5 líneas: “usar MCP Search Docs / Database Schema bajo demanda”). Conserva `## Perfil técnico` y dominio SDD. Orden: primero `AGENTS.md` SDD; luego `boost:install`.
-5. En **Comandos** o **Stack** de `AGENTS.md`, anota: `boost:install` / MCP Search Docs (bajo demanda). **Higiene MCP**: no registres Playwright/Chrome DevTools como siempre-on; usa `/mcp-mode` y `/ui-check`. `security_audit_skill` si aplica.
+Si `conventions` incluye `laravel` (o existe `laravel/framework`): propón Boost en el DETENTE y, tras OK, sigue **sección 7** de `init-templates.md` (`boost.json` con `"guidelines": false`, `boost:install`, Sail/MCP, coexistencia con `AGENTS.md`). **Higiene MCP**: no registres Playwright/Chrome DevTools como siempre-on; usa `/mcp-mode` y `/ui-check`.
 
 #### Otros stacks
 - **Flutter / Dart**: si hay skills de Flutter/Dart disponibles en el entorno del usuario, **sugiere** instalarlas o activarlas (no las instales sin aprobación). Complementan `flutter.md`.
@@ -121,7 +95,7 @@ Crea o actualiza con datos reales del proyecto. **No** copies formatos largos de
   - **Proyecto existente**: detecta candidatos solo entre archivos versionados de las carpetas de `structure`: clases abstractas, bases, traits, mixins, helpers o componentes propios que usan dos o más módulos. Nunca incluyas clases del framework ni de `vendor/`/`node_modules/`, ni lo de las exclusiones "DRY en este stack". Muéstralos en el DETENTE para que el usuario confirme cuáles entran.
   - **Proyecto nuevo**: deja la tabla vacía con una fila de ejemplo comentada.
 - En **Convenciones**, anota solo lo propio del proyecto y sus desviaciones justificadas respecto a las guías de `conventions` (tienen prioridad sobre ellas); no copies las guías. Incluye la política DRY/KISS/YAGNI como consulta (`CONSULTA DE SIMPLICIDAD`) si aún no está.
-- **Forma de Trabajar**: flujo SDD con subagentes (`@1-planner.md`, `@2-implementer.md`, `@3-qa-reviewer.md`) y regla de histórico (`history/`, mover nunca borrar).
+- **Forma de Trabajar**: flujo SDD con subagentes (`@1-planner.md`…`@5-refactor.md` → nativos `sdd-*`) y regla de histórico (`history/`, mover nunca borrar). On-demand: `/e2e`, `/refactor`.
 - **Límites**:
   - **Siempre**: anclar (`[ANCLAJE]`: MEMORY → AGENTS → spec por título) **antes** de diagnosticar a fondo o editar; emitir Triage antes de mutar código/tests; no debilitar tests; consultar antes de refactor de diseño.
   - Qué preguntar antes y qué no hacer nunca (incluye: no barrer todos los specs; no contradecir MEMORY/spec candidato sin citar gap).
@@ -153,11 +127,13 @@ Crea o actualiza según **sección 6** de `init-templates.md`. Es **ventana desl
 | Comando | Propósito |
 |---------|-----------|
 | `/sdd-init` | Trinidad de contexto (`AGENTS.md`, constitution, `MEMORY.md`) |
-| `/sdd` | Flujo completo SDD (8 fases) |
+| `/sdd` | Flujo completo SDD (9 fases) |
 | `/retrofit` | Ingeniería inversa de código existente |
 | `/architect` | Subagente planner |
 | `/implement` | Subagente implementer (TDD) |
 | `/review` | Subagente QA reviewer |
+| `/e2e` | Subagente E2E Playwright (journeys; on-demand) |
+| `/refactor` | Subagente refactor seguro (on-demand) |
 | `/security` | Auditoría de seguridad e integración en specs |
 | `/validation-trace` | Valida trazabilidad HU ↔ RF ↔ arquitectura ↔ tests |
 | `/validation-properties` | Valida propiedades de corrección |

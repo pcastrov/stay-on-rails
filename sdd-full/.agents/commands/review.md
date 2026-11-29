@@ -22,10 +22,12 @@ El QA **no confía en lo que el implementador dice haber hecho**. Audita solo co
 | Suite `test` ejecutada con Exit Code 0 | | |
 | `lint` (si aplica) con Exit Code 0 | | |
 | UI/`ui_check` (si aplica) con Exit Code 0 | | |
+| Diff sin `TODO`/`FIXME`/`HACK` huérfanos nuevos | | |
+| Smells estructurales graves ausentes o triageados | | |
 
 Veredicto en la **primera línea**: `VEREDICTO: APROBADO` (todo `SÍ`) o `VEREDICTO: CAMBIOS NECESARIOS` (cualquier `NO` o sin evidencia).
 
-Si el veredicto es `VEREDICTO: CAMBIOS NECESARIOS` (test rojo, fallo Playwright/DevTools o desviación contra `spec.md`), **debajo de la tabla** añade:
+Si `CAMBIOS NECESARIOS`, **debajo de la tabla** añade:
 
 ```
 ## Diagnóstico y sugerencia de corrección
@@ -34,4 +36,4 @@ Si el veredicto es `VEREDICTO: CAMBIOS NECESARIOS` (test rojo, fallo Playwright/
 | ruta/archivo     | …          | …                                                    |
 ```
 
-Si el veredicto es `APROBADO` y todas las tareas del módulo están `- [x]`, recuerda al usuario el siguiente paso: `/sdd-archive`.
+Si `APROBADO` y todo `[x]` → `/sdd-archive`. Deuda arquitectónica mayor → `/refactor` (no inflar la HU).

@@ -53,6 +53,7 @@ specs/001-api-tasks/     # real — nunca "NNN-..." literal
     └── <dominio>.md     # ≤100; condensa si llena
 ```
 Lee solo `spec.md` por defecto. Historial: `index` + un shard. `/sdd-init` no crea módulos.
+`spec.md` con `[x]` / HU sin archivar = **INMUTABLE**. Nueva HU → `/sdd-archive` primero. 🚫 Sobrescribir en caliente.
 
 ## 3. Tests
 No ignores el rojo. No debilites tests. Cierre: código | tarea nueva | replanear. Runners en `/review`: flags compactos (`-q`, `--compact`, `--reporter=dot` si existen).

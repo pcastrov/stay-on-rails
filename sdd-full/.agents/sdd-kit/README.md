@@ -148,12 +148,13 @@ Para que los agentes no relean todo lo ya hecho en cada interacción:
 
 ---
 
-## Flujo `/sdd` (8 fases)
+## Flujo `/sdd` (9 fases)
 
 ```mermaid
 flowchart LR
-  F1["1 Spec"] --> F2["2 QA spec"] --> F3["3 Plan y tareas"] --> F4["4 QA arquitectura"] --> F5["5 QA tareas"] --> F6["6 TDD"] --> F7["7 QA final"] --> F8["8 Cierre: history/"]
-  F7 -->|"CAMBIOS NECESARIOS (max 2)"| F6
+  F1["1 Spec"] --> F2["2 QA spec"] --> F3["3 Plan"] --> F4["4 Tareas"] --> F5["5 QA plan/tareas"] --> F6["6 Cadencia TDD"] --> F7["7 TDD"] --> F8["8 QA final"] --> F9["9 Cierre: history/"]
+  F8 -->|"CAMBIOS NECESARIOS (max 2)"| F7
+  F8 -.->|"opcional"| X["/e2e · /refactor"]
 ```
 
 Cada fase se detiene a pedir aprobación del usuario antes de avanzar.
@@ -166,13 +167,13 @@ Cada fase se detiene a pedir aprobación del usuario antes de avanzar.
 
 | Capa | Tok. est. en disco | Carga |
 |------|-------------------|--------|
-| `global-sdd` | ~3 316 | Siempre |
-| Comandos (13) | ~11 956 | 1 comando |
-| Subagentes (3) | ~3 097 | 1 rol / fase |
-| `stack-conventions` | ~9 560 | 1–2 guías |
-| `sdd-docs-generator` | ~5 693 | 1 plantilla |
-| `sdd-kit/` metadatos | ~11 994 | Solo `/sdd-update` |
-| **Total `.agents/`** | **~45.6K** | Lazy por capa |
+| `global-sdd` | ~3 341 | Siempre |
+| Comandos (15) | ~12 437 | 1 comando |
+| Subagentes (5) | ~6 209 | 1 rol / fase (`/e2e` y `/refactor` solo al invocar) |
+| `stack-conventions` | ~9 550 | 1–2 guías |
+| `sdd-docs-generator` | ~8 048 | 1 plantilla |
+| `sdd-kit/` metadatos | ~13 678 | Solo `/sdd-update` |
+| **Total `.agents/`** | **~53.3K** | Lazy por capa |
 
 - **Base fija / turno:** ~5.3–6.7K (`global-sdd` + `AGENTS` ~600–1K + `MEMORY` ~250–500 + stack ~1.1–1.9K).
 - **Flujos acumulados:** consulta 8–14K · Nivel 0 18–35K · `/sdd-init` 35–55K · feature Nivel 1 120–260K (**90–130K** con sesión limpia / aislamiento en implement+review).
@@ -189,8 +190,10 @@ Nunca se ignora el rojo. Crear tests nuevos (TDD) sí está permitido. El QA rev
 | Subagente | Name nativo | Rol | Escribe en |
 |-----------|--------------|-----|------------|
 | `1-planner` | `sdd-planner` | Spec + flowchart negocio + plan/secuencia + tasks + cierre | Solo `specs/**` + `MEMORY.md` |
-| `2-implementer` | `sdd-implementer` | Una tarea TDD (rojo → verde) | Código y tests |
-| `3-qa-reviewer` | `sdd-qa-reviewer` | Auditoría a ciegas; `VEREDICTO: APROBADO` / `CAMBIOS NECESARIOS` | Nada (solo lectura) |
+| `2-implementer` | `sdd-implementer` | Una tarea TDD (RED→GREEN→REFACTOR) | Código y tests |
+| `3-qa-reviewer` | `sdd-qa-reviewer` | Auditoría a ciegas; deuda/smells del diff | Nada (solo lectura) |
+| `4-e2e` | `sdd-e2e` | Playwright CUJ multi-viewport (on-demand `/e2e`) | `e2e/` + config Playwright |
+| `5-refactor` | `sdd-refactor` | Refactor seguro + Safety Net (on-demand `/refactor`) | Alcance + Approval tests |
 
 Proyección: `.cursor/agents/`, `.claude/agents/`, `.opencode/agents/` (`mode: subagent`). Copilot/Pi leen `subagents/`. Orquestadores delegan en contexto aislado cuando hay nativos.
 
@@ -212,11 +215,13 @@ Proyección: `.cursor/agents/`, `.claude/agents/`, `.opencode/agents/` (`mode: s
 | Comando | Propósito |
 |---------|-----------|
 | `/sdd-init` | Detecta stack o entrevista; genera Trinidad y Perfil técnico |
-| `/sdd` | Flujo completo (8 fases) |
+| `/sdd` | Flujo completo (9 fases) |
 | `/retrofit` | Ingeniería inversa de código existente a `specs/` |
 | `/architect` | Subagente planner (modos 1-6) |
 | `/implement` | Subagente implementer (TDD) |
 | `/review` | Subagente QA reviewer (modos 1-4) |
+| `/e2e` | Critical User Journeys Playwright (on-demand; `sdd-e2e`) |
+| `/refactor` | Refactor seguro con Safety Net (on-demand; `sdd-refactor`) |
 | `/security` | Auditoría de seguridad (skill del stack o checklist OWASP) e integración en specs |
 | `/validation-trace` | Trazabilidad HU ↔ RF ↔ arquitectura ↔ tests |
 | `/validation-properties` | Validación y generación de propiedades de corrección |
@@ -239,12 +244,16 @@ rules/global-sdd.md
 subagents/1-planner.md
 subagents/2-implementer.md
 subagents/3-qa-reviewer.md
+subagents/4-e2e.md
+subagents/5-refactor.md
 commands/sdd.md
 commands/sdd-init.md
 commands/retrofit.md
 commands/architect.md
 commands/implement.md
 commands/review.md
+commands/e2e.md
+commands/refactor.md
 commands/security.md
 commands/validation-trace.md
 commands/validation-properties.md

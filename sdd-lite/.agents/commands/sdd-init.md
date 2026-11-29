@@ -19,4 +19,5 @@ Lee `sdd-kit.md` (`edition: lite`) + `global-sdd` §0. Detecta `<raíz>` (`.curs
 5. `MEMORY.md` ≤30.
 6. Laravel: Boost opcional `guidelines: false`. MCP UI off.
 7. `stack-*.md` si hay `conventions`. `specs/` vacía; no `NNN-...`.
-8. 🛑 Aprueba antes de escribir.
+8. Recuerda subagentes del kit: `1-planner`…`5-refactor` → `sdd-*` (proyección nativa la hace el instalador / `/sdd-update`). Comandos on-demand: `/e2e`, `/refactor`.
+9. 🛑 Aprueba antes de escribir.

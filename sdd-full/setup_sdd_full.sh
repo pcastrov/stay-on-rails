@@ -35,7 +35,7 @@ echo "Configurando stay-on-rails SDD-Full..."
 echo ""
 echo "¿Qué entorno principal vas a utilizar?"
 echo "1) Cursor (carpeta .cursor/)"
-echo "2) GitHub Copilot (.github/copilot-instructions.md)"
+echo "2) GitHub Copilot (.github/copilot-instructions.md + .github/skills/ + .github/prompts/)"
 echo "3) Claude Code (CLAUDE.md)"
 echo "4) Pi (.agents/ + extensión .pi/extensions/sdd-commands.ts)"
 echo "5) OpenCode (nativo en .agents/)"
@@ -65,7 +65,7 @@ project_native_agents() {
     local add_mode="${2:-0}"
     mkdir -p "$dest"
     local pair src name srcf
-    for pair in "1-planner:sdd-planner" "2-implementer:sdd-implementer" "3-qa-reviewer:sdd-qa-reviewer"; do
+    for pair in "1-planner:sdd-planner" "2-implementer:sdd-implementer" "3-qa-reviewer:sdd-qa-reviewer" "4-e2e:sdd-e2e" "5-refactor:sdd-refactor"; do
         src="${pair%%:*}"
         name="${pair##*:}"
         srcf="$ROOT/subagents/$src.md"
@@ -86,7 +86,7 @@ project_native_agents() {
             cp "$srcf" "$dest/$name.md"
         fi
     done
-    echo "[+] Subagentes nativos en $dest/ (sdd-planner, sdd-implementer, sdd-qa-reviewer)."
+    echo "[+] Subagentes nativos en $dest/ (sdd-planner … sdd-refactor)."
 }
 
 if [ "$choice" = "1" ]; then RULE_FILE="global-sdd.mdc"; else RULE_FILE="global-sdd.md"; fi
@@ -96,7 +96,50 @@ case $choice in
         echo "[+] Cursor lee $ROOT/ directamente; no se necesita archivo puente."
         project_native_agents "$ROOT/agents" 0
         ;;
-    2) mkdir -p .github; printf '%s\n' "# Reglas de stay-on-rails SDD-Full" "" "$POINTER" > .github/copilot-instructions.md; echo "[+] .github/copilot-instructions.md generado."; echo "[+] Copilot: subagentes desde $ROOT/subagents/ (sin carpeta nativa)." ;;
+    2)
+        # Copilot no lee $ROOT/commands/ como slash: skills (harness Copilot) + prompts (harness Local)
+        mkdir -p .github/prompts
+        printf '%s\n' \
+          "# Reglas de stay-on-rails SDD-Full" \
+          "" \
+          "$POINTER" \
+          "" \
+          "Slash commands SDD: escribe \`/\` en Copilot Chat." \
+          "Harness Copilot: \`.github/skills/<comando>/SKILL.md\` · Harness Local: \`.github/prompts/<comando>.prompt.md\`." \
+          "La lógica vive en \`$ROOT/commands/\`; skills/prompts solo delegan." \
+          > .github/copilot-instructions.md
+        CP_NAMES=""
+        for c in "$ROOT"/commands/*.md; do
+            n="$(basename "$c" .md)"
+            if [ -z "$CP_NAMES" ]; then CP_NAMES="$n"; else CP_NAMES="$CP_NAMES, $n"; fi
+            mkdir -p ".github/skills/$n"
+            printf '%s\n' \
+              "---" \
+              "name: $n" \
+              "description: Ejecuta el flujo SDD /$n. Usar cuando el usuario invoque /$n o pida ese flujo del kit." \
+              "disable-model-invocation: true" \
+              "---" \
+              "" \
+              "# /$n" \
+              "" \
+              "1. Abre y sigue **paso a paso** el archivo \`$ROOT/commands/$n.md\` de este repositorio (fuente de verdad)." \
+              "2. Incluye cualquier argumento o contexto que el usuario escriba tras \`/$n\`." \
+              "3. No inventes pasos fuera de ese archivo ni de \`$ROOT/rules/global-sdd.md\`." \
+              > ".github/skills/$n/SKILL.md"
+            printf '%s\n' \
+              "---" \
+              "name: $n" \
+              "description: Ejecuta el flujo SDD: $n (harness Local)" \
+              "agent: agent" \
+              "---" \
+              "" \
+              "Lee y ejecuta paso a paso \`$ROOT/commands/$n.md\`. Incluye el contexto adicional del usuario." \
+              > ".github/prompts/$n.prompt.md"
+        done
+        echo "[+] .github/copilot-instructions.md generado."
+        echo "[+] Copilot: skills + prompts para: $CP_NAMES"
+        echo "[+] Copilot: subagentes desde $ROOT/subagents/ (sin carpeta nativa)."
+        ;;
     3)
         printf '%s\n' "# Instrucciones del Repositorio" "" "$POINTER" > CLAUDE.md
         echo "[+] CLAUDE.md generado."
@@ -112,16 +155,28 @@ case $choice in
         done
         mkdir -p .pi/extensions
         cat << 'EOF' > .pi/extensions/sdd-commands.ts
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
 export default function (pi: any) {
-  // Comandos del kit SDD (generados desde commands/ al instalar)
+  // Inyecta el markdown del comando: modelos chicos alucinan si solo se les pide leerlo
   const commands = [__COMMANDS__];
+  const root = '__ROOT__';
 
   commands.forEach((cmd) => {
     pi.registerCommand(cmd, {
       description: `Ejecuta el flujo SDD: ${cmd}`,
       handler: async (args: string, ctx: any) => {
+        const rel = join(root, 'commands', `${cmd}.md`);
+        let body = '';
+        try {
+          body = await readFile(join(process.cwd(), rel), 'utf8');
+        } catch {
+          ctx.ui?.notify?.(`No se pudo leer ${rel}. Abre Pi en la raiz del proyecto (donde esta ${root}/).`, 'error');
+          return;
+        }
         const extra = args?.trim() ? `\n\nContexto adicional del usuario: ${args.trim()}` : '';
-        const prompt = `Por favor, lee y ejecuta paso a paso las instrucciones definidas en __ROOT__/commands/${cmd}.md de este repositorio.${extra}`;
+        const prompt = `Ejecuta PASO A PASO el comando SDD /${cmd}. El archivo ya va INCLUIDO abajo: no inventes contenido ni placeholders.\n\n--- INICIO ${rel} ---\n${body}\n--- FIN ${rel} ---${extra}`;
         if (ctx.isIdle()) {
           pi.sendUserMessage(prompt);
         } else {

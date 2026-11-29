@@ -13,13 +13,14 @@ Abre con tu herramienta de lectura:
 ## Delegación a subagentes
 | Entorno | Cómo ejecutar planner / implementer / QA |
 |---------|------------------------------------------|
-| **Nativo** (Cursor `.cursor/agents/`, Claude `.claude/agents/`, OpenCode `.opencode/agents/`) | **Delega** cada fase TDD y cada `/review` al subagente aislado `sdd-planner` / `sdd-implementer` / `sdd-qa-reviewer` (Task / `@…`) para no acumular ruido en el hilo principal. Pásale solo: petición + rutas de `spec.md` / `plan.md` / `tasks.md` / `AGENTS.md` (+ `MEMORY.md` si aplica). Exige **entregable o veredicto corto**. |
-| **Fallback** (Copilot / Pi) | Sin aislamiento nativo: recomienda **chat limpio** antes de `/implement` y antes de `/review`; lee el rol en `<raíz>/subagents/` en ese hilo. |
+| **Nativo** (Cursor `.cursor/agents/`, Claude `.claude/agents/`, OpenCode `.opencode/agents/`) | **Delega** TDD/`/review`/`/e2e` a `sdd-planner` / `sdd-implementer` / `sdd-qa-reviewer` / `sdd-e2e` aislados. Pasa solo: petición + rutas + MEMORY si aplica. Exige entregable corto. |
+| **Fallback** (Copilot / Pi) | Sin aislamiento nativo: recomienda **chat limpio** antes de `/implement`, `/review`, `/e2e`, `/refactor`; lee el rol en `<raíz>/subagents/` en ese hilo. |
 
 ## Preparación + ANCLAJE
 1. Emite `[ANCLAJE]` (Turno 0) **antes** del triage y de proponer diseño/código.
 2. Lee `## Perfil técnico` y dominio de `AGENTS.md` (pasada corta). Si falta Perfil → `/sdd-init`.
 3. Specs **solo por título**: mira `specs/README.md` o nombres de carpetas `specs/NNN-id/`; elige 0–2 candidatos cuyo título/id encaje. 🚫 No abras todos los módulos. Dentro del candidato: sección 0 → `tasks.md` → `history/index.md` → un dominio si el índice lo pide.
+4. **Pre-flight**: si `tasks.md` o `spec.md` del módulo destino tienen `[x]` o HU previa sin archivar → 🛑 **DETENTE**. 🚫 Reemplazar spec/plan/tasks. Exige `/sdd-archive` antes de nueva HU limpia.
 
 ## Evaluación de Alcance
 Tras el anclaje, antes de la Fase 1. Ante duda → Nivel 1.
@@ -42,6 +43,8 @@ Muestra `[TRIAGE SDD]`. Nivel 0 → implementer MODO C. Nivel 1 → fases abajo 
 | 7 TDD | implementer | una tarea (A) o el lote (B); `- [x]` en `tasks.md` | 🛑 tras cada tarea si A; o al fallo / fin de lote si B |
 | 8 QA final | QA MODO 2 | auditoría a ciegas | — |
 | 9 Cierre | planner MODO 6 | `history/index.md` + `history/<dominio>.md` | 🛑 |
+
+**Opcional tras Fase 8** (sugerir, no ejecutar sin OK): `/e2e` si la HU cierra un journey transversal; `/refactor` si QA marcó deuda mayor.
 
 **Prohibido** saltarse las paradas 1 / 3 / 4 / 6 o inventar `tareas_completadas.md`.
 

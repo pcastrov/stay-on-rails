@@ -9,7 +9,7 @@
 |------|---------|------|
 | Parada 1 Qué | Parte 1 de `spec.md` (HU≤1, CA, RN) | 🛑 OK Qué |
 | Parada 2 Cómo | Parte 2 (diseño + ≤5 tareas) en el **mismo** `spec.md` | 🛑 OK Cómo |
-| Iterar | Amplía solo lo pendiente; respeta Micro-Spec | 🛑 |
+| Iterar | Si `spec.md` tiene `[x]`/HU sin archivar → `/sdd-archive` primero; luego Parte 1 limpia (IDs desde `history/index.md`) | 🛑 |
 | Archivar | `history/index.md` + `<dominio>.md` ≤100 | 🛑 |
 | Trazabilidad | RF↔tarea↔test | — |
 

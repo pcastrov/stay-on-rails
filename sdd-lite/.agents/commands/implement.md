@@ -1,14 +1,16 @@
-# /implement (Lite) — 1 tarea TDD
+# /implement (Lite) — Micro-TDD
 
 ## PASO 0
 `[ANCLAJE]` + Triage si faltan. Sin `- [ ]` en `spec.md` → 🛑 `/sdd` o `/architect`.
 
 ## Delegación
-- **Nativo** (Cursor / Claude / OpenCode): cada tarea → subagente aislado `sdd-implementer`; solo resumen corto.
-- **Fallback** (Pi / Copilot): lee `2-implementer` aquí; tras `- [x]` en cadencia A (o al fin): *«Tarea lista. Abre un chat limpio y escribe `continúa`»*.
+- **Nativo**: cada tarea → `sdd-implementer` aislado; resumen corto.
+- **Fallback** (Pi/Copilot): lee `2-implementer`; tras `[x]` en A: *«Chat limpio + `continúa`»*.
 
 ## Cadencia
-≥2 pendientes y sin elegir → `[CADENCIA TDD]` A|B (default A). 🛑
+≥2 sin elegir → A|B (default A). 🛑
 
 ## Ciclo
-1 tarea: rojo → verde → `- [x]` en `spec.md`. Fallo → `REPORTE DE FALLO` + STOP. No archives. Todo `[x]` → chat limpio → `/review` → `/sdd-archive`.
+**Test AAA ANTES** → rojo (suite corta; runner silencioso / 1 archivo) → código mínimo sin magic/`.only` → Boy Scout del tocado → `- [x]` en `spec.md`.
+Fallo → `REPORTE DE FALLO` + STOP. No archives.
+Todo `[x]` → HU cerrada. 🚫 Nueva HU aquí → `/review` → `/sdd-archive`.

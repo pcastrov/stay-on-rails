@@ -2,6 +2,8 @@
 
 Ejecuta `ui_check` (Playwright, Chrome DevTools u otra herramienta del Perfil técnico) **fuera del hilo de implementación**, para no saturar el contexto con DOM.
 
+> Veredicto puntual de una pantalla/criterio; **no** escribe tests. Para journeys automatizados que quedan en el repo → `/e2e`.
+
 ## Instrucción
 1. Lee `ui_check` del `## Perfil técnico` y la ruta/URL o criterio que indicó el usuario (o la tarea `Tx`).
 2. Preferencias:
